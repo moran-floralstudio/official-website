@@ -40,6 +40,33 @@ function cleanImage(value) {
   return /^\/(?:media\/uploads|assets\/images\/uploads)\/[A-Za-z0-9._/-]+$/.test(path) ? path : '';
 }
 
+function cleanDimension(value) {
+  const num = Number(value);
+  return Number.isInteger(num) && num > 0 && num <= 10000 ? num : 0;
+}
+
+function cleanImageVariants(input) {
+  const variants = {};
+  if (!input || typeof input !== 'object') return variants;
+  for (const [key, value] of Object.entries(input)) {
+    if (!imageKeySet.has(key) || !value || typeof value !== 'object') continue;
+    const mobile = cleanImage(value.mobile);
+    const desktop = cleanImage(value.desktop);
+    if (!mobile && !desktop) continue;
+    const entry = {};
+    if (mobile) entry.mobile = mobile;
+    if (desktop) entry.desktop = desktop;
+    const width = cleanDimension(value.width);
+    const height = cleanDimension(value.height);
+    if (width && height) {
+      entry.width = width;
+      entry.height = height;
+    }
+    variants[key] = entry;
+  }
+  return variants;
+}
+
 export function normalizeContent(input, savedAt = '') {
   const text = {};
   const images = {};
@@ -52,7 +79,10 @@ export function normalizeContent(input, savedAt = '') {
       if (image) images[key] = image;
     }
   }
-  return { version: 1, updatedAt: cleanTimestamp(savedAt) || new Date().toISOString(), text, images };
+  const imageVariants = cleanImageVariants(input?.imageVariants);
+  const normalized = { version: 1, updatedAt: cleanTimestamp(savedAt) || new Date().toISOString(), text, images };
+  if (Object.keys(imageVariants).length) normalized.imageVariants = imageVariants;
+  return normalized;
 }
 
 export function isAllowedImageKey(value) {

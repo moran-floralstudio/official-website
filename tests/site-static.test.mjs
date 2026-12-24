@@ -20,7 +20,7 @@ test('navigation targets and required content sections exist', () => {
 });
 
 test('referenced local assets exist', async () => {
-  const references = [...html.matchAll(/['"](\/(?:assets|robots|sitemap)[^'"#?]*)['"]/g)].map(match => match[1]);
+  const references = [...html.matchAll(/['"\s,](\/(?:assets|robots|sitemap)[^'"#?\s,]*)/g)].map(match => match[1]);
   assert.ok(references.length > 10);
   for (const reference of new Set(references)) {
     await access(resolve(root, reference.slice(1)));
@@ -48,14 +48,23 @@ test('booking form has one action button and a separate success dialog', () => {
   assert.match(html, /hideModal\(bookingModal, false\);[\s\S]*showModal\(successModal\)/);
 });
 
-test('admin editor entry, editable content, upload picker, and relative image URLs are wired', () => {
-  assert.match(html, /id="adminEntry"[^>]*aria-label="進入網站編輯模式"/);
+test('admin editor entry is hidden from static guest HTML and wired for authenticated sessions', () => {
+  assert.doesNotMatch(html, /<button[^>]*id="adminEntry"/);
+  assert.match(html, /function syncAdminEntry\(visible\)/);
   assert.ok((html.match(/data-edit-key=/g) || []).length >= 40);
   assert.ok((html.match(/data-image-key=/g) || []).length >= 5);
   assert.match(html, /id="adminImageInput"[^>]*type="file"[^>]*accept="image\/jpeg,image\/png,image\/webp"/);
   assert.match(html, /requestJson\('\/api\/admin\/upload'/);
   assert.match(html, /requestJson\('\/api\/admin\/content'/);
   assert.match(html, /applyContent\(payload\.content \?\? payload\)/);
+});
+
+test('hero includes responsive floral photo, Chinese CTAs, and decorative ghost aria-hidden', () => {
+  assert.match(html, /id="heroGhost"[^>]*aria-hidden="true"/);
+  assert.match(html, /id="heroImage"[^>]*srcset="\/assets\/images\/hero\/hero-main-v2-780\.webp 780w, \/assets\/images\/hero\/hero-main-v2-1440\.webp 1440w"[^>]*fetchpriority="high"/);
+  assert.match(html, /<button[^>]*data-open-booking[^>]*>預約諮詢<\/button>/);
+  assert.match(html, /<a[^>]*href="https:\/\/shop\.moranfloral\.tw\/"[^>]*>逛花禮商城<\/a>/);
+  assert.match(html, /<a[^>]*href="#portfolio"[^>]*>看作品<\/a>/);
 });
 
 test('original footer credit is preserved and Moran name opens the shared admin flow', () => {

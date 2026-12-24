@@ -1,6 +1,8 @@
 {
   "hero": {
     "hero-main-v1": "/assets/images/hero/hero-main-v1.webp",
+    "hero-main-v2-780": "/assets/images/hero/hero-main-v2-780.webp",
+    "hero-main-v2-1440": "/assets/images/hero/hero-main-v2-1440.webp",
     "hero-og-v1": "/assets/images/hero/hero-og-v1.jpg"
   },
   "service": {
