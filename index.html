@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>默藍花藝設計｜Moran Floral Studio</title>
-  <meta name="description" content="默藍花藝以日式侘寂美學，提供空間花藝、婚禮花藝、客製花禮與實體花藝課程的預約諮詢。">
+  <title>默藍花藝設計｜婚禮花藝、空間花藝與預約諮詢｜Moran Floral Studio</title>
+  <meta name="description" content="默藍花藝設計提供婚禮捧花、迎賓區佈置、商業與居家空間花藝、客製花禮及實體課程。瀏覽作品後，提供日期、縣市、場地與預算，透過表單或 LINE 詢問檔期與報價。">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="默藍花藝設計｜Moran Floral Studio">
-  <meta property="og:description" content="把花開的瞬間，留在日常裡。以日式侘寂美學，為重要時刻與生活空間訂製花藝。">
+  <meta property="og:title" content="默藍花藝設計｜婚禮花藝、空間花藝與預約諮詢｜Moran Floral Studio">
+  <meta property="og:description" content="默藍花藝設計提供婚禮捧花、迎賓區佈置、商業與居家空間花藝、客製花禮及實體課程。瀏覽作品後，提供日期、縣市、場地與預算，透過表單或 LINE 詢問檔期與報價。">
   <meta property="og:url" content="https://www.moranfloral.tw/">
   <meta property="og:image" content="https://www.moranfloral.tw/assets/images/hero/hero-og-v1.jpg">
   <meta property="og:image:width" content="1200">
@@ -27,16 +27,16 @@
   <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
   <!--
     結構化資料。Organization 的 @id 與線上商店（shop.moranfloral.tw）共用，
-    兩站才會被視為同一個品牌；改 @id 時兩邊要一起改。
-    只寫可查證的事實：地址、營業時間、服務地區目前沒有正式資料，不要自行補上。
+    改 @id 時兩邊要一起改。
+    只寫可查證的事實：工作室地址、營業時間、服務地區目前沒有正式資料，不要自行補上。
     FAQPage 的問答必須與下方 #faq 的文字一致；後台改過文字時，頁尾的 syncFaqSchema() 會在載入後重新同步。
   -->
-  <script type="application/ld+json">
+  <script type="application/ld+json" id="siteSchema">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Florist",
+        "@type": "Organization",
         "@id": "https://www.moranfloral.tw/#organization",
         "name": "默藍花藝設計",
         "alternateName": ["Moran Floral Studio", "MORAN", "默藍花藝"],
@@ -65,10 +65,10 @@
           "@type": "OfferCatalog",
           "name": "花藝服務",
           "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "空間花藝陳列", "serviceType": "空間花藝", "description": "商業場域、迎賓區或居家空間的花藝配置，依現場條件與維護需求討論。" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "婚禮花藝設計", "serviceType": "婚禮花藝", "description": "從捧花、胸花到儀式與迎賓區佈置，依場地、主題與預算確認製作範圍。" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "客製花禮訂製", "serviceType": "客製花禮", "description": "生日、紀念、祝福與企業贈禮，可從色系、心意、尺寸與預算開始討論。" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "實體花藝課程", "serviceType": "花藝課程", "description": "課程內容、材料與開課日期依當期公告；可先留下希望學習的主題與人數。" } }
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "url": "https://www.moranfloral.tw/#service-space", "provider": { "@id": "https://www.moranfloral.tw/#organization" }, "name": "空間花藝陳列", "serviceType": "空間花藝", "description": "商業場域、迎賓區或居家空間的花藝配置，依現場條件與維護需求討論。" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "url": "https://www.moranfloral.tw/#service-wedding", "provider": { "@id": "https://www.moranfloral.tw/#organization" }, "name": "婚禮花藝設計", "serviceType": "婚禮花藝", "description": "從捧花、胸花到儀式與迎賓區佈置，依場地、主題與預算確認製作範圍。" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "url": "https://www.moranfloral.tw/#service-gift", "provider": { "@id": "https://www.moranfloral.tw/#organization" }, "name": "客製花禮訂製", "serviceType": "客製花禮", "description": "生日、紀念、祝福與企業贈禮，可從色系、心意、尺寸與預算開始討論。" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "url": "https://www.moranfloral.tw/#service-workshop", "provider": { "@id": "https://www.moranfloral.tw/#organization" }, "name": "實體花藝課程", "serviceType": "花藝課程", "description": "課程內容、材料與開課日期依當期公告；可先留下希望學習的主題與人數。" } }
           ]
         }
       },
@@ -77,6 +77,7 @@
         "@id": "https://shop.moranfloral.tw/#store",
         "name": "默藍花藝設計 線上花禮店",
         "url": "https://shop.moranfloral.tw/",
+        "address": { "@type": "PostalAddress", "addressCountry": "TW", "addressRegion": "台南市", "addressLocality": "東區", "streetAddress": "德東街278號" },
         "parentOrganization": { "@id": "https://www.moranfloral.tw/#organization" }
       },
       {
@@ -91,11 +92,11 @@
         "@type": "WebPage",
         "@id": "https://www.moranfloral.tw/#webpage",
         "url": "https://www.moranfloral.tw/",
-        "name": "默藍花藝設計｜Moran Floral Studio",
+        "name": "默藍花藝設計｜婚禮花藝、空間花藝與預約諮詢｜Moran Floral Studio",
         "inLanguage": "zh-Hant-TW",
         "isPartOf": { "@id": "https://www.moranfloral.tw/#website" },
         "about": { "@id": "https://www.moranfloral.tw/#organization" },
-        "primaryImageOfPage": "https://www.moranfloral.tw/assets/images/hero/hero-og-v1.jpg"
+        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://www.moranfloral.tw/assets/images/hero/hero-main-v2-1440.webp" }
       }
     ]
   }
@@ -106,6 +107,10 @@
     "@type": "FAQPage",
     "@id": "https://www.moranfloral.tw/#faq",
     "mainEntity": [
+      { "@type": "Question", "name": "婚禮花藝包含哪些項目？", "acceptedAnswer": { "@type": "Answer", "text": "從捧花、胸花到儀式與迎賓區佈置，都可以提出諮詢。實際製作範圍會依場地、主題與預算確認；請列出需要的項目、日期與地點，團隊會依檔期與執行條件回覆是否承接。" } },
+      { "@type": "Question", "name": "空間花藝要怎麼估價？", "acceptedAnswer": { "@type": "Answer", "text": "正式費用依花材、尺寸與執行範圍報價。諮詢時請提供空間用途、日期、地點與預算，也可以補充現場的尺寸、光線與動線，方便團隊評估。" } },
+      { "@type": "Question", "name": "台南或其他縣市都能到場佈置嗎？", "acceptedAnswer": { "@type": "Answer", "text": "是否能到場需逐案確認。請在預約表單填寫縣市、場地與日期，在備註補充可進場時段和佈置範圍，團隊會依檔期與現場條件回覆。" } },
+      { "@type": "Question", "name": "客製花禮和商城花禮怎麼選？", "acceptedAnswer": { "@type": "Answer", "text": "想依收禮對象、用途、色系與預算討論設計，請預約客製花禮諮詢。想按商品款式直接下單，請到默藍花禮商城選購。" } },
       { "@type": "Question", "name": "需要提前多久詢問？", "acceptedAnswer": { "@type": "Answer", "text": "不同服務需要的準備時間不同。請先填寫希望日期，團隊會依檔期與製作規模判斷；大型空間或婚禮專案建議儘早詢問。" } },
       { "@type": "Question", "name": "可以指定與照片完全一樣嗎？", "acceptedAnswer": { "@type": "Answer", "text": "照片可用來溝通色系、氛圍與構圖，但自然花材會受季節、產地與批次影響，因此不承諾完全複製。" } },
       { "@type": "Question", "name": "價格是否就是表單中的預算區間？", "acceptedAnswer": { "@type": "Answer", "text": "預算區間用來協助初步判斷，不是固定售價。正式報價會列出已確認的製作與交付範圍。" } },
@@ -190,7 +195,7 @@
     }
     html.dark .grain { mix-blend-mode: screen; opacity: .035; }
 
-    .reveal { opacity: 0; transform: translateY(34px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); }
+    .reveal:where(.pending) { opacity: 0; transform: translateY(34px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); }
     .reveal.in { opacity: 1; transform: none; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
     @keyframes slitOpen { from { clip-path: inset(0 46% 0 46%); } to { clip-path: inset(0 0 0 0); } }
@@ -293,23 +298,23 @@
     .sumi-head .section-lead { max-width: 26em; margin-top: 0; }
     .panels { display: flex; height: clamp(420px, 62vh, 620px); margin-top: clamp(56px, 7vw, 90px); gap: 1px; background: var(--sumi-line); }
     .panel { position: relative; flex: 1; overflow: hidden; background: #221f1a; transition: flex 1s var(--ease); }
-    .panel:first-child { flex: 2.9; }
+    .panel:is(:target, :first-child:where(:not(:has(~ .panel:target)))) { flex: 2.9; }
     .panels:hover .panel, .panels:focus-within .panel { flex: 1; }
     .panels .panel:hover, .panels .panel:focus-within { flex: 2.9; }
     .panel > .image-slot { position: absolute; inset: 0; }
     .panel img { width: 100%; height: 100%; object-fit: cover; opacity: .55; transform: scale(1.12); transition: opacity 1s ease, transform 1.6s var(--ease); }
-    .panel:first-child img { opacity: 1; transform: scale(1.02); }
+    .panel:is(:target, :first-child:where(:not(:has(~ .panel:target)))) img { opacity: 1; transform: scale(1.02); }
     .panels:hover .panel img, .panels:focus-within .panel img { opacity: .55; transform: scale(1.12); }
     .panels .panel:hover img, .panels .panel:focus-within img { opacity: 1; transform: scale(1.02); }
     .panel-scrim { position: absolute; inset: 0; background: radial-gradient(ellipse 140px 90px at 36px 40px, rgba(12, 11, 9, .64) 0%, rgba(12, 11, 9, .26) 52%, transparent 100%), linear-gradient(to top, rgba(12, 11, 9, .78) 0%, rgba(12, 11, 9, .68) 28%, rgba(12, 11, 9, .34) 44%, transparent 60%); }
     .panel-body { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 34px 30px; }
     .panel-no { font: 400 14px/1 var(--display); letter-spacing: .24em; color: #ffffff; }
     .panel-vertical { font-size: clamp(20px, 2vw, 29px); font-weight: 300; letter-spacing: .24em; color: var(--sumi-ink); opacity: 1; transition: opacity .6s ease; }
-    .panel:first-child .panel-vertical { opacity: 0; }
+    .panel:is(:target, :first-child:where(:not(:has(~ .panel:target)))) .panel-vertical { opacity: 0; }
     .panels:hover .panel .panel-vertical, .panels:focus-within .panel .panel-vertical { opacity: 1; }
     .panels .panel:hover .panel-vertical, .panels .panel:focus-within .panel-vertical { opacity: 0; }
     .panel-copy { position: absolute; inset: auto 30px 34px 30px; opacity: 0; transition: opacity .7s ease .12s; }
-    .panel:first-child .panel-copy { opacity: 1; }
+    .panel:is(:target, :first-child:where(:not(:has(~ .panel:target)))) .panel-copy { opacity: 1; }
     .panels:hover .panel .panel-copy, .panels:focus-within .panel .panel-copy { opacity: 0; }
     .panels .panel:hover .panel-copy, .panels .panel:focus-within .panel-copy { opacity: 1; }
     .panel-copy h3 { font-size: clamp(22px, 2.2vw, 32px); font-weight: 300; letter-spacing: .12em; color: #ffffff; }
@@ -351,6 +356,9 @@
     .info-list { margin: 30px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
     .info-list li { padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 16px; line-height: 1.9; }
     .info-list strong { font-weight: 400; color: var(--ink); }
+    #faq a, .contact address a { text-decoration: underline; text-underline-offset: .25em; }
+    .contact address { font-style: normal; overflow-wrap: anywhere; }
+    .faq-inquiry { min-height: 44px; margin-bottom: 16px; color: var(--ink); background: transparent; border: none; font-size: 16px; }
     .faq-list { border-top: 1px solid var(--line); }
     details { border-bottom: 1px solid var(--line); }
     summary { display: flex; justify-content: space-between; align-items: center; gap: 22px; min-height: 48px; padding: 26px 2px; cursor: pointer; font-size: clamp(17px, 1.6vw, 21px); font-weight: 400; letter-spacing: .06em; list-style: none; }
@@ -468,14 +476,15 @@
       .values, .process { grid-template-columns: 1fr; }
       .value, .value + .value { padding: 32px 0; border-left: 0; border-bottom: 1px solid var(--line); }
       .panels { flex-direction: column; height: auto; }
-      .panel, .panel:first-child, .panels .panel:hover, .panels:hover .panel { flex: none; height: 380px; }
-      .panel img, .panel:first-child img, .panels:hover .panel img { opacity: 1; transform: none; }
+      /* :nth-child(n) 只用來提高權重，蓋過桌機版 hover／focus-within／:target 的 flex 展開；否則直向排列時卡片會塌成 0 高。 */
+      .panels:nth-child(n) .panel:nth-child(n) { flex: none; height: 380px; }
+      .panels:nth-child(n) .panel img { opacity: 1; transform: none; }
       .panel-scrim { background: radial-gradient(ellipse 120px 80px at 34px 32px, rgba(12, 11, 9, .66) 0%, rgba(12, 11, 9, .28) 52%, transparent 100%), linear-gradient(to top, rgba(12, 11, 9, .78) 0%, rgba(12, 11, 9, .70) 36%, rgba(12, 11, 9, .50) 48%, transparent 60%); }
       .panel-body { padding: 24px 24px; }
       .panel-copy { inset: auto 24px 20px 24px; }
       .panel-copy p { margin-top: 8px; line-height: 1.75; }
       .panel-copy .panel-cta { margin-top: 6px; }
-      .panel-copy, .panels:hover .panel .panel-copy { opacity: 1; }
+      .panels:nth-child(n) .panel .panel-copy { opacity: 1; }
       .panel-vertical-wrap { display: none; }
       .work:nth-child(n) { grid-column: span 12; height: clamp(280px, 62vw, 420px); }
       .footer-original-row { flex-direction: column; text-align: center; }
@@ -517,6 +526,9 @@
       .grain { display: none; }
     }
   </style>
+  <noscript><style>
+    [data-open-booking], [data-service], .filters, .menu-btn, .theme-btn { display: none !important; }
+  </style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -556,6 +568,7 @@
           <p class="hero-en">the moment it blooms, kept close</p>
           <p class="hero-copy" data-edit-key="heroCopy">順應花材與枝葉的自然姿態，為婚禮、商業場域、贈禮與日常空間，整理出安靜且有層次的花藝風景。</p>
           <div class="hero-actions">
+            <noscript><a class="btn" href="#contact">聯絡默藍</a></noscript>
             <button class="btn" type="button" data-open-booking>預約諮詢</button>
             <a class="btn btn-outline" href="https://shop.moranfloral.tw/">逛花禮商城</a>
             <a class="hero-works-link underline" href="#portfolio">看作品</a>
@@ -603,7 +616,7 @@
         <p class="section-lead" data-edit-key="servicesLead">下列內容是諮詢方向，不是固定套裝。實際花材、尺寸、交付方式與報價，會依需求逐案確認。</p>
       </div>
       <div class="panels">
-        <article class="panel">
+        <article class="panel" id="service-space">
           <div class="image-slot"><img data-image-key="serviceSpace" src="/assets/images/service/service-space-v1.webp" width="800" height="600" loading="lazy" decoding="async" alt="金色圓框與花材構成的空間花藝"><button class="image-edit-button" type="button" data-replace-image="serviceSpace">更換照片</button></div>
           <div class="panel-scrim"></div>
           <div class="panel-body">
@@ -616,7 +629,7 @@
             </div>
           </div>
         </article>
-        <article class="panel">
+        <article class="panel" id="service-wedding">
           <div class="image-slot"><img data-image-key="serviceWedding" src="/assets/images/service/service-wedding-v1.webp" width="800" height="600" loading="lazy" decoding="async" alt="婚禮迎賓區大型花藝佈置"><button class="image-edit-button" type="button" data-replace-image="serviceWedding">更換照片</button></div>
           <div class="panel-scrim"></div>
           <div class="panel-body">
@@ -629,7 +642,7 @@
             </div>
           </div>
         </article>
-        <article class="panel">
+        <article class="panel" id="service-gift">
           <div class="image-slot"><img data-image-key="serviceGift" src="/assets/images/service/service-gift-v1.webp" width="600" height="800" loading="lazy" decoding="async" alt="藍白色系客製花禮"><button class="image-edit-button" type="button" data-replace-image="serviceGift">更換照片</button></div>
           <div class="panel-scrim"></div>
           <div class="panel-body">
@@ -642,7 +655,7 @@
             </div>
           </div>
         </article>
-        <article class="panel">
+        <article class="panel" id="service-workshop">
           <div class="image-slot"><img data-image-key="serviceWorkshop" src="/assets/images/service/service-workshop-v1.webp" width="800" height="640" loading="lazy" decoding="async" alt="花藝工作坊學員製作花禮"><button class="image-edit-button" type="button" data-replace-image="serviceWorkshop">更換照片</button></div>
           <div class="panel-scrim"></div>
           <div class="panel-body">
@@ -669,7 +682,36 @@
             <button class="filter active" type="button" data-filter="all" aria-pressed="true">全部</button><button class="filter" type="button" data-filter="space" aria-pressed="false">空間花藝</button><button class="filter" type="button" data-filter="wedding" aria-pressed="false">婚禮花藝</button><button class="filter" type="button" data-filter="gift" aria-pressed="false">客製花禮</button>
           </div>
         </div>
-        <div id="portfolioGrid" class="portfolio-grid reveal" aria-live="polite"></div>
+        <div id="portfolioGrid" class="portfolio-grid reveal" aria-live="polite">
+          <article class="work" data-category="space">
+            <div class="image-slot"><img data-image-key="portfolioImage1" src="/assets/images/portfolio/port-space-1-v1.webp" width="750" height="1000" loading="lazy" decoding="async" alt="粉白色大型桌上花藝"><button class="image-edit-button" type="button" data-replace-image="portfolioImage1">更換照片</button></div>
+            <div class="work-copy"><h3 data-edit-key="portfolioItemTitle1">粉白立體花藝與留白</h3><small>SPACE</small></div>
+          </article>
+          <article class="work" data-category="space">
+            <div class="image-slot"><img data-image-key="portfolioImage2" src="/assets/images/portfolio/port-space-2-v1.webp" width="1000" height="750" loading="lazy" decoding="async" alt="金色圓框與花材組成的掛飾"><button class="image-edit-button" type="button" data-replace-image="portfolioImage2">更換照片</button></div>
+            <div class="work-copy"><h3 data-edit-key="portfolioItemTitle2">金色圓框節慶花藝</h3><small>SPACE</small></div>
+          </article>
+          <article class="work" data-category="wedding">
+            <div class="image-slot"><img data-image-key="portfolioImage3" src="/assets/images/portfolio/port-wedding-1-v1.webp" width="1000" height="750" loading="lazy" decoding="async" alt="婚禮迎賓背板與大型花藝"><button class="image-edit-button" type="button" data-replace-image="portfolioImage3">更換照片</button></div>
+            <div class="work-copy"><h3 data-edit-key="portfolioItemTitle3">迎賓區大型花藝</h3><small>WEDDING</small></div>
+          </article>
+          <article class="work" data-category="wedding">
+            <div class="image-slot"><img data-image-key="portfolioImage4" src="/assets/images/portfolio/port-wedding-2-v1.webp" width="750" height="1000" loading="lazy" decoding="async" alt="粉紅與白色層次花束"><button class="image-edit-button" type="button" data-replace-image="portfolioImage4">更換照片</button></div>
+            <div class="work-copy"><h3 data-edit-key="portfolioItemTitle4">粉色層次捧花</h3><small>WEDDING</small></div>
+          </article>
+          <article class="work" data-category="gift">
+            <div class="image-slot"><img data-image-key="portfolioImage5" src="/assets/images/portfolio/port-gift-1-v1.webp" width="750" height="1000" loading="lazy" decoding="async" alt="藍白色系桌上花禮"><button class="image-edit-button" type="button" data-replace-image="portfolioImage5">更換照片</button></div>
+            <div class="work-copy"><h3 data-edit-key="portfolioItemTitle5">莫蘭迪藍桌上花禮</h3><small>GIFT</small></div>
+          </article>
+          <article class="work" data-category="gift">
+            <div class="image-slot"><img data-image-key="portfolioImage6" src="/assets/images/portfolio/port-gift-3-v1.webp" width="1000" height="750" loading="lazy" decoding="async" alt="桌面上陳列的粉色、藍色與白色花束"><button class="image-edit-button" type="button" data-replace-image="portfolioImage6">更換照片</button></div>
+            <div class="work-copy"><h3 data-edit-key="portfolioItemTitle6">祝福主題花束</h3><small>GIFT</small></div>
+          </article>
+          <article class="work" data-category="gift">
+            <div class="image-slot"><img data-image-key="portfolioImage7" src="/assets/images/portfolio/port-space-2-v1.webp" width="1000" height="750" loading="lazy" decoding="async" alt="金色圓框搭配紅色春聯與花材的節慶掛飾"><button class="image-edit-button" type="button" data-replace-image="portfolioImage7">更換照片</button></div>
+            <div class="work-copy"><h3 data-edit-key="portfolioItemTitle7">節慶花禮掛飾</h3><small>GIFT</small></div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -698,13 +740,17 @@
             <li><strong>預算：</strong>表單提供四個常見區間，正式費用仍依花材、尺寸與執行範圍報價。</li>
             <li><strong>地區：</strong>請在表單填寫縣市與場地；是否可配送或進場，會依個案確認。</li>
             <li><strong>花材：</strong>季節與供應會影響品項，替代花材以相近色系、質感與預算為原則討論。</li>
-            <li><strong>時間：</strong>越接近需求日期，可選花材與調整空間越有限；急件請直接透過 LINE 詢問。</li>
+            <li><strong>時間：</strong>越接近需求日期，可選花材與調整空間越有限；急件請直接透過 <a href="https://line.me/R/ti/p/%40474xknil">LINE 詢問</a>。</li>
           </ul>
         </div>
         <div>
           <span class="eyebrow">FAQ</span>
           <h2 class="section-title" data-edit-key="faqTitle">常見問題</h2>
           <div class="faq-list" style="margin-top:44px">
+            <details><summary data-edit-key="faqQuestion6">婚禮花藝包含哪些項目？</summary><p data-edit-key="faqAnswer6">從捧花、胸花到儀式與迎賓區佈置，都可以提出諮詢。實際製作範圍會依場地、主題與預算確認；請列出需要的項目、日期與地點，團隊會依檔期與執行條件回覆是否承接。</p><button type="button" class="faq-inquiry underline" data-service="婚禮花藝設計">諮詢婚禮花藝 →</button></details>
+            <details><summary data-edit-key="faqQuestion7">空間花藝要怎麼估價？</summary><p data-edit-key="faqAnswer7">正式費用依花材、尺寸與執行範圍報價。諮詢時請提供空間用途、日期、地點與預算，也可以補充現場的尺寸、光線與動線，方便團隊評估。</p><button type="button" class="faq-inquiry underline" data-service="空間花藝陳列">諮詢空間花藝 →</button></details>
+            <details><summary>台南或其他縣市都能到場佈置嗎？</summary><p>是否能到場需逐案確認。請在<a href="#contact">預約表單</a>填寫縣市、場地與日期，在備註補充可進場時段和佈置範圍，團隊會依檔期與現場條件回覆。</p></details>
+            <details><summary>客製花禮和商城花禮怎麼選？</summary><p>想依收禮對象、用途、色系與預算討論設計，請<a href="#contact">預約客製花禮諮詢</a>。想按商品款式直接下單，請到<a href="https://shop.moranfloral.tw/products">默藍花禮商城</a>選購。</p></details>
             <details><summary data-edit-key="faqQuestion1">需要提前多久詢問？</summary><p data-edit-key="faqAnswer1">不同服務需要的準備時間不同。請先填寫希望日期，團隊會依檔期與製作規模判斷；大型空間或婚禮專案建議儘早詢問。</p></details>
             <details><summary data-edit-key="faqQuestion2">可以指定與照片完全一樣嗎？</summary><p data-edit-key="faqAnswer2">照片可用來溝通色系、氛圍與構圖，但自然花材會受季節、產地與批次影響，因此不承諾完全複製。</p></details>
             <details><summary data-edit-key="faqQuestion3">價格是否就是表單中的預算區間？</summary><p data-edit-key="faqAnswer3">預算區間用來協助初步判斷，不是固定售價。正式報價會列出已確認的製作與交付範圍。</p></details>
@@ -724,6 +770,11 @@
           <button class="btn" type="button" data-open-booking>填寫預約表單</button>
           <a class="btn btn-line" href="https://line.me/R/ti/p/%40474xknil" target="_blank" rel="noopener noreferrer">加入 LINE 官方帳號</a>
         </div>
+        <address class="section-lead">
+          <a href="tel:+886912883483">0912-883-483</a> ・ <a href="mailto:moran.floralstudio@gmail.com">moran.floralstudio@gmail.com</a><br>
+          商城聯絡地址：台南市東區德東街278號<br>
+          如需到訪，請先透過 LINE 確認是否可安排。
+        </address>
       </div>
     </section>
   </main>
@@ -744,7 +795,7 @@
 
   <div class="grain" aria-hidden="true"></div>
 
-  <div id="bookingModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" aria-describedby="bookingDescription">
+  <div data-nosnippet id="bookingModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" aria-describedby="bookingDescription">
     <div class="modal-panel" tabindex="-1">
       <div class="modal-head"><div><span class="eyebrow">Booking Inquiry</span><h2 id="bookingTitle">預約花藝諮詢</h2></div><button id="closeBooking" class="close-btn" type="button" aria-label="關閉預約表單">×</button></div>
       <form id="bookingForm" class="booking-form">
@@ -768,13 +819,13 @@
     </div>
   </div>
 
-  <div id="successModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="successTitle" aria-describedby="successDescription">
+  <div data-nosnippet id="successModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="successTitle" aria-describedby="successDescription">
     <div class="modal-panel success" tabindex="-1">
       <div class="success-mark" aria-hidden="true">✓</div><h2 id="successTitle">諮詢單已成功送出</h2><p id="successDescription">伺服器已確認收到資料。團隊會依案件內容與檔期後續聯絡。</p><div id="bookingRef" class="ref-code"></div><div class="success-actions"><button id="closeSuccess" class="btn" type="button">完成</button></div>
     </div>
   </div>
 
-  <div id="adminLoginModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle" aria-describedby="adminLoginHelp">
+  <div data-nosnippet id="adminLoginModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle" aria-describedby="adminLoginHelp">
     <div class="modal-panel admin-login-panel" tabindex="-1">
       <div class="modal-head"><div><span class="eyebrow">Website Editor</span><h2 id="adminLoginTitle">管理員登入</h2></div><button id="closeAdminLogin" class="close-btn" type="button" aria-label="關閉管理員登入">×</button></div>
       <form id="adminLoginForm" class="admin-login-form">
@@ -796,15 +847,6 @@
   <input id="adminImageInput" type="file" accept="image/jpeg,image/png,image/webp" tabindex="-1" hidden>
 
   <script>
-    const portfolioItems = [
-      { category: 'space', title: '粉白立體花藝與留白', titleKey: 'portfolioItemTitle1', tag: 'SPACE', image: '/assets/images/portfolio/port-space-1-v1.webp', imageKey: 'portfolioImage1', width: 750, height: 1000, alt: '粉白色大型桌上花藝' },
-      { category: 'space', title: '金色圓框節慶花藝', titleKey: 'portfolioItemTitle2', tag: 'SPACE', image: '/assets/images/portfolio/port-space-2-v1.webp', imageKey: 'portfolioImage2', width: 1000, height: 750, alt: '金色圓框與花材組成的掛飾' },
-      { category: 'wedding', title: '迎賓區大型花藝', titleKey: 'portfolioItemTitle3', tag: 'WEDDING', image: '/assets/images/portfolio/port-wedding-1-v1.webp', imageKey: 'portfolioImage3', width: 1000, height: 750, alt: '婚禮迎賓背板與大型花藝' },
-      { category: 'wedding', title: '粉色層次捧花', titleKey: 'portfolioItemTitle4', tag: 'WEDDING', image: '/assets/images/portfolio/port-wedding-2-v1.webp', imageKey: 'portfolioImage4', width: 750, height: 1000, alt: '粉紅與白色層次花束' },
-      { category: 'gift', title: '莫蘭迪藍桌上花禮', titleKey: 'portfolioItemTitle5', tag: 'GIFT', image: '/assets/images/portfolio/port-gift-1-v1.webp', imageKey: 'portfolioImage5', width: 750, height: 1000, alt: '藍白色系桌上花禮' },
-      { category: 'gift', title: '祝福主題花束', titleKey: 'portfolioItemTitle6', tag: 'GIFT', image: '/assets/images/portfolio/port-gift-2-v1.webp', imageKey: 'portfolioImage6', width: 750, height: 1000, alt: '白色包裝的祝福主題花束' },
-      { category: 'gift', title: '多品項花禮陳列', titleKey: 'portfolioItemTitle7', tag: 'GIFT', image: '/assets/images/portfolio/port-gift-3-v1.webp', imageKey: 'portfolioImage7', width: 1000, height: 750, alt: '多款粉藍色系花禮陳列' }
-    ];
     const bookingModal = document.getElementById('bookingModal');
     const successModal = document.getElementById('successModal');
     const adminLoginModal = document.getElementById('adminLoginModal');
@@ -828,7 +870,6 @@
     const LEGACY_LIVE_HERO_URL = '/media/uploads/heroImage-1788378416245-019505fb.jpg';
     const HERO_SIZES = '(max-width: 960px) calc(100vw - 44px), min(760px, 48vw)';
     const contentState = { text: {}, images: {}, imageVariants: {} };
-    let activeFilter = 'all';
     let bookingOpenedAt = 0;
     let returnFocus = null;
     let activeModal = null;
@@ -837,18 +878,11 @@
     let adminDirty = false;
     let currentImageKey = '';
 
-    const escapeHtml = value => String(value).replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
-
-    /* 侘寂版：不移除非同分類作品，改為淡出，保留版面節奏。 */
-    function renderPortfolio(filter = activeFilter) {
-      activeFilter = filter;
-      document.getElementById('portfolioGrid').innerHTML = portfolioItems.map(item => {
-        const image = contentState.images[item.imageKey] || item.image;
-        const title = Object.hasOwn(contentState.text, item.titleKey) ? contentState.text[item.titleKey] : item.title;
-        const dim = filter !== 'all' && item.category !== filter ? ' dim' : '';
-        return `<article class="work${dim}"><div class="image-slot"><img data-image-key="${item.imageKey}" src="${escapeHtml(image)}" width="${item.width}" height="${item.height}" loading="lazy" decoding="async" alt="${escapeHtml(item.alt)}"><button class="image-edit-button" type="button" data-replace-image="${item.imageKey}">更換照片</button></div><div class="work-copy"><h3 data-edit-key="${item.titleKey}"${adminEditing ? ' contenteditable="true"' : ''}>${escapeHtml(title)}</h3><small>${item.tag}</small></div></article>`;
-      }).join('');
-    }
+    // 兩筆既有上傳與靜態 WebP 同源，只略過完全相符的舊 PNG。
+    const legacyPortfolioSources = {
+      portfolioImage6: '/media/uploads/portfolioImage6-1787926504425-01cd0c1c.png',
+      portfolioImage7: '/assets/images/uploads/portfolioImage7-1787846453943-948ae8ed.png'
+    };
 
     function renderEditableText(element, value) {
       const spec = element.dataset.segments;
@@ -894,7 +928,7 @@
         image.height = DEFAULT_HERO_VARIANTS.height;
         return;
       }
-      if (url) {
+      if (url && url !== legacyPortfolioSources[key]) {
         image.removeAttribute('srcset');
         image.src = url;
       }
@@ -904,6 +938,10 @@
       if (!content || typeof content !== 'object') return;
       Object.assign(contentState.text, content.text || {});
       Object.assign(contentState.images, content.images || {});
+      if (contentState.images.portfolioImage7 === legacyPortfolioSources.portfolioImage7 &&
+          contentState.text.portfolioItemTitle7 === '多品項花禮陳列') {
+        contentState.text.portfolioItemTitle7 = '節慶花禮掛飾';
+      }
       if (content.imageVariants && typeof content.imageVariants === 'object') {
         Object.assign(contentState.imageVariants, content.imageVariants);
       }
@@ -915,8 +953,22 @@
         const key = image.dataset.imageKey;
         applyImageSource(image, key, contentState.images[key], contentState.imageVariants[key]);
       });
-      renderPortfolio(activeFilter);
+      syncServiceSchema();
       syncFaqSchema();
+    }
+
+    function syncServiceSchema() {
+      const schema = document.getElementById('siteSchema');
+      const graph = JSON.parse(schema.textContent);
+      const page = graph['@graph'].find(node => node['@type'] === 'WebPage');
+      page.primaryImageOfPage.url = heroImage.src;
+      const catalog = graph['@graph'].find(node => node.hasOfferCatalog).hasOfferCatalog;
+      for (const { itemOffered } of catalog.itemListElement) {
+        const panel = document.querySelector(new URL(itemOffered.url).hash);
+        itemOffered.name = panel.querySelector('h3').textContent.trim();
+        itemOffered.description = panel.querySelector('p').textContent.trim();
+      }
+      schema.textContent = JSON.stringify(graph).replace(/</g, '\\u003c');
     }
 
     /* FAQPage 結構化資料跟著畫面上的問答走：後台改了 FAQ 文字，會執行 JS 的搜尋引擎讀到的仍是一致的版本。 */
@@ -1019,7 +1071,6 @@
       document.querySelectorAll('[data-edit-key]').forEach(element => element.setAttribute('contenteditable', String(enabled)));
       syncAdminEntry(adminAuthenticated);
       if (enabled) adminStatus.textContent = '編輯模式已開啟；點選文字修改，或按照片上的「更換照片」。';
-      renderPortfolio(activeFilter);
     }
 
     function collectContent() {
@@ -1119,12 +1170,11 @@
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); } });
       }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
-      document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+      document.querySelectorAll('.reveal').forEach(element => { element.classList.add('pending'); observer.observe(element); });
     }
 
 
     document.addEventListener('DOMContentLoaded', async () => {
-      renderPortfolio();
       setTheme(localStorage.getItem('moran_theme_mode') === 'dark');
       const today = new Date();
       document.getElementById('bookingDate').min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -1153,7 +1203,10 @@
       document.querySelectorAll('.filter').forEach(item => { item.classList.remove('active'); item.setAttribute('aria-pressed', 'false'); });
       button.classList.add('active');
       button.setAttribute('aria-pressed', 'true');
-      renderPortfolio(button.dataset.filter);
+      const filter = button.dataset.filter;
+      document.querySelectorAll('#portfolioGrid .work').forEach(work => {
+        work.classList.toggle('dim', filter !== 'all' && work.dataset.category !== filter);
+      });
     }));
 
     menuButton.addEventListener('click', () => {

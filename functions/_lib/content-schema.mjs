@@ -13,6 +13,7 @@ export const TEXT_KEYS = Object.freeze([
   'serviceNotesTitle', 'faqTitle',
   'faqQuestion1', 'faqAnswer1', 'faqQuestion2', 'faqAnswer2', 'faqQuestion3', 'faqAnswer3',
   'faqQuestion4', 'faqAnswer4', 'faqQuestion5', 'faqAnswer5',
+  'faqQuestion6', 'faqAnswer6', 'faqQuestion7', 'faqAnswer7',
   'contactTitle', 'contactCopy', 'footerCopy', 'footerCopyright', 'footerCreditPrefix', 'footerCreditSuffix'
 ]);
 
