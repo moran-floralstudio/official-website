@@ -43,12 +43,20 @@ test('cookie and same-origin helpers enforce the expected request boundary', () 
 test('content schema retains only allowed keys and relative upload URLs', () => {
   const content = normalizeContent({
     text: { heroLine1: ' 新標題 ', unknown: 'discard me' },
-    images: { heroImage: '/media/uploads/hero-1.webp', serviceSpace: 'https://remote.example/photo.jpg', unknown: '/media/uploads/x.jpg' }
+    images: { heroImage: '/media/uploads/hero-1.webp', serviceSpace: 'https://remote.example/photo.jpg', unknown: '/media/uploads/x.jpg' },
+    imageVariants: {
+      heroImage: { mobile: '/media/uploads/hero-780.webp', desktop: '/media/uploads/hero-1440.webp', width: 1440, height: 785 },
+      serviceSpace: { mobile: 'https://remote.example/m.webp', desktop: 'https://remote.example/d.webp' },
+      unknown: { mobile: '/media/uploads/u.webp' }
+    }
   });
   assert.equal(content.text.heroLine1, '新標題');
   assert.equal('unknown' in content.text, false);
   assert.equal(content.images.heroImage, '/media/uploads/hero-1.webp');
   assert.equal('serviceSpace' in content.images, false);
+  assert.deepEqual(content.imageVariants, {
+    heroImage: { mobile: '/media/uploads/hero-780.webp', desktop: '/media/uploads/hero-1440.webp', width: 1440, height: 785 }
+  });
   assert.equal(isAllowedImageKey('portfolioImage7'), true);
 });
 
