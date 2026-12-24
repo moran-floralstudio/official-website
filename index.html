@@ -301,7 +301,7 @@
     .panel:first-child img { opacity: 1; transform: scale(1.02); }
     .panels:hover .panel img, .panels:focus-within .panel img { opacity: .55; transform: scale(1.12); }
     .panels .panel:hover img, .panels .panel:focus-within img { opacity: 1; transform: scale(1.02); }
-    .panel-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(12, 11, 9, .94) 0%, rgba(12, 11, 9, .86) 34%, rgba(12, 11, 9, .58) 46%, rgba(12, 11, 9, .08) 60%, rgba(12, 11, 9, .08) 78%, rgba(12, 11, 9, .76) 90%, rgba(12, 11, 9, .86) 100%); }
+    .panel-scrim { position: absolute; inset: 0; background: radial-gradient(ellipse 140px 90px at 36px 40px, rgba(12, 11, 9, .64) 0%, rgba(12, 11, 9, .26) 52%, transparent 100%), linear-gradient(to top, rgba(12, 11, 9, .78) 0%, rgba(12, 11, 9, .68) 28%, rgba(12, 11, 9, .34) 44%, transparent 60%); }
     .panel-body { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 34px 30px; }
     .panel-no { font: 400 14px/1 var(--display); letter-spacing: .24em; color: #ffffff; }
     .panel-vertical { font-size: clamp(20px, 2vw, 29px); font-weight: 300; letter-spacing: .24em; color: var(--sumi-ink); opacity: 1; transition: opacity .6s ease; }
@@ -468,9 +468,13 @@
       .values, .process { grid-template-columns: 1fr; }
       .value, .value + .value { padding: 32px 0; border-left: 0; border-bottom: 1px solid var(--line); }
       .panels { flex-direction: column; height: auto; }
-      .panel, .panel:first-child, .panels .panel:hover, .panels:hover .panel { flex: none; height: 360px; }
-      .panel img, .panel:first-child img, .panels:hover .panel img { opacity: .65; transform: none; }
-      .panel-scrim { background: linear-gradient(to top, rgba(12, 11, 9, .94) 0%, rgba(12, 11, 9, .86) 52%, rgba(12, 11, 9, .58) 64%, rgba(12, 11, 9, .12) 76%, rgba(12, 11, 9, .74) 88%, rgba(12, 11, 9, .86) 100%); }
+      .panel, .panel:first-child, .panels .panel:hover, .panels:hover .panel { flex: none; height: 380px; }
+      .panel img, .panel:first-child img, .panels:hover .panel img { opacity: 1; transform: none; }
+      .panel-scrim { background: radial-gradient(ellipse 120px 80px at 34px 32px, rgba(12, 11, 9, .66) 0%, rgba(12, 11, 9, .28) 52%, transparent 100%), linear-gradient(to top, rgba(12, 11, 9, .78) 0%, rgba(12, 11, 9, .70) 36%, rgba(12, 11, 9, .50) 48%, transparent 60%); }
+      .panel-body { padding: 24px 24px; }
+      .panel-copy { inset: auto 24px 20px 24px; }
+      .panel-copy p { margin-top: 8px; line-height: 1.75; }
+      .panel-copy .panel-cta { margin-top: 6px; }
       .panel-copy, .panels:hover .panel .panel-copy { opacity: 1; }
       .panel-vertical-wrap { display: none; }
       .work:nth-child(n) { grid-column: span 12; height: clamp(280px, 62vw, 420px); }
