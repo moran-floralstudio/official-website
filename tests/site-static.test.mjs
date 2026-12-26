@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import { access, readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { access, readdir, readFile } from 'node:fs/promises';
+import { relative, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const html = await readFile(resolve(root, 'index.html'), 'utf8');
@@ -29,7 +29,7 @@ test('referenced local assets exist', async () => {
 
 test('images have alt text and no removed production hazards remain', () => {
   for (const image of html.matchAll(/<img\b[^>]*>/gi)) assert.match(image[0], /\balt="[^"]*"/i);
-  for (const forbidden of ['Ava0623', 'moranadmin', 'script.google.com', 'cdn.tailwindcss.com', 'static.line-scdn.net', 'placehold.co']) {
+  for (const forbidden of ['script.google.com', 'cdn.tailwindcss.com', 'static.line-scdn.net', 'placehold.co']) {
     assert.equal(html.includes(forbidden), false);
   }
 });
@@ -71,4 +71,60 @@ test('original footer credit is preserved and Moran name opens the shared admin 
   assert.match(html, /class="container footer-original-row"/);
   assert.match(html, /設計與規劃由<\/span><a id="footerAdminLink"[^>]*>莫珩<\/a><span[^>]*>管理團隊 極致打造<\/span>/);
   assert.match(html, /footerAdminLink'\)\.addEventListener\('click',[\s\S]*openAdmin\(\)/);
+});
+
+const CREDENTIAL_HYGIENE_RULES = [
+  {
+    name: 'hardcoded-credential-assignment',
+    pattern: /\b(?:admin(?:User(?:name)?|Pass(?:word)?|Pwd|Secret|Creds?)|password|passwd|sessionSecret|apiKey|webhookUrl)\b\s*[:=]\s*(['"`])(?:(?!\1).)+\1/i
+  },
+  {
+    name: 'hardcoded-credential-comparison',
+    pattern: /(?:(?<!\btypeof\s+(?:[\w$]+\.)*)\b(?:username|adminUser|adminUsername|password|passwd|pwd|adminPass|adminPassword)\b(?:\.value)?\s*={2,3}\s*(['"`])(?:(?!\1).)+\1|(['"`])(?:(?!\2).)+\2\s*={2,3}\s*(?<!\btypeof\s+(?:[\w$]+\.)*)\b(?:username|adminUser|adminUsername|password|passwd|pwd|adminPass|adminPassword)\b)/i
+  },
+  {
+    name: 'hardcoded-password-hash',
+    pattern: /pbkdf2-sha256\$\d+\$[A-Za-z0-9_-]+\$[A-Za-z0-9_-]+/
+  },
+  {
+    name: 'hardcoded-apps-script-webhook',
+    pattern: /https?:\/\/script\.google(?:usercontent)?\.com\/macros\/s\//i
+  },
+  {
+    name: 'prefilled-password-input',
+    pattern: /<input\b(?:[^>]*\btype=["']password["'][^>]*\bvalue=["'][^"']+["']|[^>]*\bvalue=["'][^"']+["'][^>]*\btype=["']password["'])/i
+  }
+];
+
+async function listSourceFiles(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const fullPath = resolve(dir, entry.name);
+    if (entry.isDirectory()) files.push(...await listSourceFiles(fullPath));
+    else if (/\.(?:html|m?js)$/i.test(entry.name)) files.push(fullPath);
+  }
+  return files;
+}
+
+test('frontend and server source files contain no hardcoded credentials or webhook URLs', async () => {
+  const targets = [
+    resolve(root, 'index.html'),
+    resolve(root, '404.html'),
+    ...await listSourceFiles(resolve(root, 'functions')),
+    ...await listSourceFiles(resolve(root, 'scripts'))
+  ];
+  for (const filePath of targets) {
+    const source = await readFile(filePath, 'utf8');
+    const relPath = relative(root, filePath).replaceAll('\\', '/');
+    const sourceLines = source.split(/\r?\n/);
+    for (let index = 0; index < sourceLines.length; index += 1) {
+      const line = sourceLines[index];
+      for (const rule of CREDENTIAL_HYGIENE_RULES) {
+        if (rule.pattern.test(line)) {
+          assert.fail(`Credential hygiene violation [${rule.name}] at ${relPath}:${index + 1}`);
+        }
+      }
+    }
+  }
 });
