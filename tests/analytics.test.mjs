@@ -21,7 +21,7 @@ class Element {
   all() { return this.children.flatMap(child => [child, ...child.all()]); }
 }
 
-async function load({ id = ID, stored = null, host = 'www.moranfloral.tw', referrer = '', configFails = false, storageThrows = false, cookies = {} } = {}) {
+async function load({ id = ID, stored = null, host = 'www.moranfloral.tw', referrer = '', configFails = false, storageThrows = false, writeThrows = false, pathname = '/', cookies = {} } = {}) {
   const head = new Element('head');
   const body = new Element('body');
   const settings = new Element('button');
@@ -31,6 +31,7 @@ async function load({ id = ID, stored = null, host = 'www.moranfloral.tw', refer
   const store = new Map(stored ? [[KEY, stored]] : []);
   const jar = new Map(Object.entries(cookies));
   const requests = [];
+  const visits = [];
   const document = {
     head, body, referrer,
     createElement: tag => new Element(tag),
@@ -42,12 +43,13 @@ async function load({ id = ID, stored = null, host = 'www.moranfloral.tw', refer
   const window = { addEventListener: (type, fn) => { (windowListeners[type] ||= []).push(fn); } };
   const storage = {
     getItem: key => { if (storageThrows) throw new Error('blocked'); return store.get(key) ?? null; },
-    setItem: (key, value) => { if (storageThrows) throw new Error('blocked'); store.set(key, value); }
+    setItem: (key, value) => { if (storageThrows || writeThrows) throw new Error('blocked'); store.set(key, value); }
   };
   const context = {
     window, document, localStorage: storage, URL,
-    location: { hostname: host, origin: `https://${host}`, pathname: '/', search: '?phone=0912345678', hash: '#admin-login' },
-    fetch: async url => {
+    location: { hostname: host, origin: `https://${host}`, pathname, search: '?phone=0912345678', hash: '#admin-login' },
+    fetch: async (url, options) => {
+      if (url === 'https://shop.moranfloral.tw/api/v1/telemetry/pageview') { visits.push(JSON.parse(JSON.stringify(options))); return { ok: true }; }
       requests.push(url);
       if (configFails) throw new Error('offline');
       return { ok: true, json: async () => ({ measurementId: id }) };
@@ -56,7 +58,8 @@ async function load({ id = ID, stored = null, host = 'www.moranfloral.tw', refer
   vm.runInNewContext(source, context, { filename: 'analytics.js' });
   await window.moranAnalytics?.ready;
   const api = {
-    window, head, body, settings, store, jar, requests,
+    window, head, body, settings, store, jar, requests, visits,
+    bodies: () => visits.map(options => JSON.parse(options.body)),
     scripts: () => head.all().filter(node => node.tag === 'script'),
     banner: () => body.all().find(node => node.attributes.id === 'analyticsConsent'),
     choose: value => body.all().find(node => node.attributes['data-consent'] === value).click(),
@@ -67,28 +70,31 @@ async function load({ id = ID, stored = null, host = 'www.moranfloral.tw', refer
       const link = { href, closest: selector => (selector.startsWith('section') ? { id: section } : link) };
       (listeners[type] || []).forEach(fn => fn({ target: link, button }));
     },
-    storageEvent: value => { store.set(KEY, value); (windowListeners.storage || []).forEach(fn => fn({ key: KEY })); }
+    storageEvent: (value, key = KEY) => { if (key) store.set(KEY, value); else store.clear(); (windowListeners.storage || []).forEach(fn => fn({ key })); }
   };
   return api;
 }
 
 const nothingSent = page => {
+  assert.equal(page.visits.length, 0);
   assert.equal(page.scripts().length, 0);
   assert.equal(page.commands().length, 0);
 };
 
-for (const [label, id] of [['缺值', null], ['空字串', ''], ['格式錯誤', 'UA-12345-1'], ['佔位值', 'G-XXXXXXXXXX'], ['夾帶字元', 'G-ABC123&x=1']]) {
-  test(`評估 ID ${label}時完全停用`, async () => {
-    const page = await load({ id, stored: 'granted' });
+for (const [label, options] of [['缺值', { id: null }], ['空字串', { id: '' }], ['格式錯誤', { id: 'UA-12345-1' }], ['佔位值', { id: 'G-XXXXXXXXXX' }], ['夾帶字元', { id: 'G-ABC123&x=1' }], ['讀取失敗', { configFails: true }]]) {
+  test(`評估 ID ${label}：GA 停用，瀏覽回報仍須同意`, async () => {
+    const page = await load(options);
+    nothingSent(page);
+    assert.equal(page.settings.hidden, false);
+    page.choose('granted');
     page.lineClick();
     page.lead();
-    nothingSent(page);
-    assert.equal(page.banner(), undefined);
-    assert.equal(page.settings.hidden, true);
+    assert.equal(page.visits.length, 1);
+    assert.equal(page.scripts().length + page.commands().length, 0);
+    for (const stored of [null, 'denied']) nothingSent(await load({ ...options, stored }));
+    assert.equal((await load({ ...options, stored: 'granted' })).visits.length, 1);
   });
 }
-
-test('設定讀取失敗時停用', async () => nothingSent(await load({ configFails: true, stored: 'granted' })));
 
 test('非正式網域不讀設定也不載入', async () => {
   const page = await load({ host: 'preview.pages.dev', stored: 'granted' });
@@ -135,6 +141,58 @@ test('同意後載入一次，page_view 只送一次', async () => {
   assert.equal(config[2].allow_ad_personalization_signals, false);
   const consent = page.commands().find(c => c[0] === 'consent')[2];
   assert.deepEqual([consent.ad_storage, consent.ad_user_data, consent.ad_personalization], ['denied', 'denied', 'denied']);
+});
+
+test('瀏覽回報只含固定路徑與來源網域，且不帶 Referer', async () => {
+  const page = await load({ stored: 'granted', referrer: 'https://user:pw@mail.example.com:8443/u/0912345678?email=a@b.com#x' });
+  assert.deepEqual(page.bodies(), [{ site: 'www', pathname: '/', referer: 'https://mail.example.com/' }]);
+  const [options] = page.visits;
+  assert.equal(options.referrerPolicy, 'no-referrer');
+  assert.equal(options.credentials, 'omit');
+  assert.equal(options.mode, 'cors');
+  assert.doesNotMatch(JSON.stringify(options), /0912345678|a@b\.com|admin-login|phone|pw@|8443/);
+  for (const referrer of ['', 'not a url', 'android-app://com.example/path', 'file:///C:/secret']) {
+    assert.equal((await load({ stored: 'granted', referrer })).bodies()[0].referer, null);
+  }
+  assert.equal((await load({ stored: 'granted', pathname: '/index.html' })).bodies()[0].pathname, '/');
+  for (const pathname of ['/privacy', '/0912345678']) assert.equal((await load({ stored: 'granted', pathname })).visits.length, 0);
+});
+
+test('同一次瀏覽只回報一次；撤回後不再傳送', async () => {
+  const page = await load();
+  page.choose('granted');
+  page.choose('granted');
+  page.choose('denied');
+  page.choose('granted');
+  page.storageEvent('granted');
+  assert.equal(page.visits.length, 1);
+  const refused = await load({ stored: 'granted' });
+  refused.settings.click();
+  refused.choose('denied');
+  assert.equal(refused.visits.length, 1);
+  assert.equal((await load({ stored: refused.store.get(KEY) })).visits.length, 0);
+});
+
+test('瀏覽器無法寫入儲存時，撤回仍立即生效', async () => {
+  const page = await load({ stored: 'granted', writeThrows: true });
+  page.settings.click();
+  page.choose('denied');
+  page.lead();
+  assert.equal(page.events('generate_lead').length, 0);
+});
+
+test('其他分頁清除儲存後停止傳送', async () => {
+  const page = await load();
+  page.choose('granted');
+  page.storageEvent(null, null);
+  page.lead();
+  assert.equal(page.events('generate_lead').length, 0);
+});
+
+test('頁面沒有繞過同意的瀏覽回報', async () => {
+  for (const file of ['index.html', 'privacy.html', '404.html']) {
+    assert.doesNotMatch(await read(file), /telemetry\/pageview|sendBeacon/);
+  }
 });
 
 test('網址參數與敏感來源不進入任何指令', async () => {
