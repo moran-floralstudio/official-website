@@ -425,12 +425,10 @@
     .panel-scrim {
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(ellipse 108px 78px at 26px 26px, color-mix(in srgb, var(--scrim-base) 82%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 72%, transparent) 44%, color-mix(in srgb, var(--scrim-base) 28%, transparent) 72%, transparent 100%),
-        linear-gradient(to top, color-mix(in srgb, var(--scrim-base) 84%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 76%, transparent) 36%, color-mix(in srgb, var(--scrim-base) 42%, transparent) 48%, transparent 60%);
+      background: linear-gradient(to top, color-mix(in srgb, var(--scrim-base) 84%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 76%, transparent) 36%, color-mix(in srgb, var(--scrim-base) 42%, transparent) 48%, transparent 60%);
     }
     .panel-body { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 30px; }
-    .panel-no { align-self: flex-start; font-family: var(--moran-font-display); font-weight: 400; font-size: var(--moran-size-note); line-height: 1; letter-spacing: .2em; color: var(--dark-fg); }
+    .panel-no { align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; height: 28px; min-width: 28px; padding: 0 8px; border-radius: var(--moran-radius); background: var(--moran-blue-deep); font-family: var(--moran-font-display); font-weight: 400; font-size: var(--moran-size-note); line-height: 1; letter-spacing: 0; text-align: center; color: var(--moran-cream); }
     .panel-vertical { font-family: var(--moran-font-serif); font-weight: 400; font-size: var(--moran-size-section-mobile); letter-spacing: .22em; color: var(--dark-fg); opacity: 1; transition: opacity .5s ease; }
     .panel:is(:target, :first-child:where(:not(:has(~ .panel:target)))) .panel-vertical { opacity: 0; }
     .panels:hover .panel .panel-vertical, .panels:focus-within .panel .panel-vertical { opacity: 1; }
@@ -636,9 +634,7 @@
       .panels:nth-child(n) .panel:nth-child(n) { flex: none; height: 380px; }
       .panels:nth-child(n) .panel img { opacity: 1; transform: none; }
       .panel-scrim {
-        background:
-          radial-gradient(ellipse 104px 74px at 22px 22px, color-mix(in srgb, var(--scrim-base) 82%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 72%, transparent) 44%, color-mix(in srgb, var(--scrim-base) 28%, transparent) 72%, transparent 100%),
-          linear-gradient(to top, color-mix(in srgb, var(--scrim-base) 84%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 76%, transparent) 44%, color-mix(in srgb, var(--scrim-base) 38%, transparent) 55%, transparent 65%);
+        background: linear-gradient(to top, color-mix(in srgb, var(--scrim-base) 84%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 76%, transparent) 44%, color-mix(in srgb, var(--scrim-base) 38%, transparent) 55%, transparent 65%);
       }
       .panel-body { padding: 24px; }
       .panel-copy { inset: auto 24px 20px 24px; }
