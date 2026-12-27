@@ -15,7 +15,18 @@
   <link rel="apple-touch-icon" href="/assets/brand/moran-icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC&family=Noto+Sans+TC&family=Cormorant+Garamond&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC&family=Noto+Sans+TC&family=Cormorant+Garamond&display=swap">
+  <link id="googleFontsCss" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC&family=Noto+Sans+TC&family=Cormorant+Garamond&display=swap" rel="stylesheet" media="print">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC&family=Noto+Sans+TC&family=Cormorant+Garamond&display=swap" rel="stylesheet"></noscript>
+  <script>
+    (function () {
+      var link = document.getElementById('googleFontsCss');
+      if (!link) return;
+      function activate() { link.media = 'all'; }
+      if (link.sheet) activate();
+      else link.addEventListener('load', activate, { once: true });
+    })();
+  </script>
   <style>
     :root {
       --moran-blue: #314152;
@@ -25,8 +36,8 @@
       --moran-ink: #2e3438;
       --moran-text-secondary: #5a6167;
       --moran-field-border: #6f7e8c;
-      --moran-font-serif: "Noto Serif TC", Georgia, serif;
-      --moran-font-sans: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      --moran-font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+      --moran-font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       --moran-font-display: "Cormorant Garamond", Georgia, serif;
       --moran-size-section: 32px;
       --moran-size-section-mobile: 25px;

@@ -25,7 +25,18 @@
   <link rel="preload" href="/assets/images/hero/hero-main-v2-1440.webp" imagesrcset="/assets/images/hero/hero-main-v2-780.webp 780w, /assets/images/hero/hero-main-v2-1440.webp 1440w" imagesizes="(max-width: 960px) calc(100vw - 32px), min(760px, 48vw)" as="image" type="image/webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC&family=Noto+Sans+TC&family=Cormorant+Garamond&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC&family=Noto+Sans+TC&family=Cormorant+Garamond&display=swap">
+  <link id="googleFontsCss" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC&family=Noto+Sans+TC&family=Cormorant+Garamond&display=swap" rel="stylesheet" media="print">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC&family=Noto+Sans+TC&family=Cormorant+Garamond&display=swap" rel="stylesheet"></noscript>
+  <script>
+    (function () {
+      var link = document.getElementById('googleFontsCss');
+      if (!link) return;
+      function activate() { link.media = 'all'; }
+      if (link.sheet) activate();
+      else link.addEventListener('load', activate, { once: true });
+    })();
+  </script>
   <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
   <!--
     結構化資料。Organization 的 @id 與線上商店（shop.moranfloral.tw）共用，
@@ -132,8 +143,8 @@
       --moran-text-secondary: #5a6167; /* 次要文字：紙色上 4.96:1、米白上 5.77:1 */
       --moran-field-border: #6f7e8c; /* 輸入框邊線：紙色上 3.29:1、米白上 3.83:1 */
 
-      --moran-font-serif: "Noto Serif TC", Georgia, serif; /* 標題，400 */
-      --moran-font-sans: "Noto Sans TC", system-ui, -apple-system, sans-serif; /* 內文，400 */
+      --moran-font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif; /* 標題，400 */
+      --moran-font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif; /* 內文，400 */
       --moran-font-display: "Cormorant Garamond", Georgia, serif; /* 英文裝飾，400 */
 
       --moran-size-hero: 64px; /* 首屏標題（桌機） */
@@ -407,17 +418,16 @@
     .panels:hover .panel, .panels:focus-within .panel { flex: 1; }
     .panels .panel:hover, .panels .panel:focus-within { flex: 2.9; }
     .panel > .image-slot { position: absolute; inset: 0; }
-    .panel img { width: 100%; height: 100%; object-fit: cover; opacity: .55; transform: scale(1.1); transition: opacity .85s ease, transform 1.2s var(--ease); }
+    .panel img { width: 100%; height: 100%; object-fit: cover; opacity: .82; transform: scale(1.08); transition: opacity .85s ease, transform 1.2s var(--ease); }
     .panel:is(:target, :first-child:where(:not(:has(~ .panel:target)))) img { opacity: 1; transform: scale(1.02); }
-    .panels:hover .panel img, .panels:focus-within .panel img { opacity: .55; transform: scale(1.1); }
+    .panels:hover .panel img, .panels:focus-within .panel img { opacity: .82; transform: scale(1.08); }
     .panels .panel:hover img, .panels .panel:focus-within img { opacity: 1; transform: scale(1.02); }
     .panel-scrim {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 160px 110px at 36px 38px, color-mix(in srgb, var(--scrim-base) 92%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 76%, transparent) 55%, transparent 100%),
-        linear-gradient(to bottom, color-mix(in srgb, var(--scrim-base) 72%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 32%, transparent) 18%, transparent 32%),
-        linear-gradient(to top, color-mix(in srgb, var(--scrim-base) 92%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 84%, transparent) 38%, color-mix(in srgb, var(--scrim-base) 60%, transparent) 58%, transparent 78%);
+        radial-gradient(ellipse 108px 78px at 26px 26px, color-mix(in srgb, var(--scrim-base) 82%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 72%, transparent) 44%, color-mix(in srgb, var(--scrim-base) 28%, transparent) 72%, transparent 100%),
+        linear-gradient(to top, color-mix(in srgb, var(--scrim-base) 84%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 76%, transparent) 36%, color-mix(in srgb, var(--scrim-base) 42%, transparent) 48%, transparent 60%);
     }
     .panel-body { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 30px; }
     .panel-no { align-self: flex-start; font-family: var(--moran-font-display); font-weight: 400; font-size: var(--moran-size-note); line-height: 1; letter-spacing: .2em; color: var(--dark-fg); }
@@ -502,20 +512,23 @@
     .contact .btn-line:hover { background: color-mix(in srgb, var(--dark-fg) 12%, transparent); border-color: var(--dark-fg); color: var(--dark-fg); }
     .contact-address { margin-top: 28px; font-size: var(--moran-size-note); line-height: 1.8; color: var(--dark-muted); }
 
-    footer { padding: 40px 0 36px; background: var(--moran-blue-deep); color: var(--dark-muted); border-top: 1px solid var(--dark-border); }
-    .footer-grid { display: grid; gap: 28px; padding-bottom: 28px; }
+    footer { padding: 32px 0; background: var(--moran-blue-deep); color: var(--dark-muted); border-top: 1px solid var(--dark-border); }
+    @media (min-width: 768px) {
+      footer { padding: 40px 0; }
+    }
+    .footer-grid { display: grid; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--dark-border); }
     @media (min-width: 640px) {
       .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (min-width: 1024px) {
       .footer-grid { grid-template-columns: 1.5fr 0.7fr 0.8fr 0.9fr 1.5fr; gap: 32px; }
     }
-    .footer-brand { display: flex; flex-direction: column; gap: 8px; }
+    .footer-brand { display: flex; flex-direction: column; gap: 6px; }
     @media (min-width: 640px) and (max-width: 1023px) {
       .footer-brand { grid-column: span 2; }
     }
     .footer-brand .brand-logo { height: 24px; color: var(--dark-fg); }
-    .footer-tagline { margin-top: 8px; max-width: 28ch; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.6; color: var(--dark-muted); }
+    .footer-tagline { margin-top: 8px; max-width: 28ch; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.5; color: var(--dark-muted); }
     .footer-social { list-style: none; margin: 4px 0 0 -14px; padding: 0; display: flex; flex-wrap: wrap; align-items: center; }
     .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: var(--moran-button-height-small); height: var(--moran-button-height-small); color: var(--dark-muted); transition: color var(--duration-control) ease; }
     .footer-social a:hover { color: var(--dark-fg); }
@@ -524,14 +537,14 @@
     .footer-col-title { font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.6; letter-spacing: .06em; color: var(--dark-fg); }
     .footer-links, .footer-contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
     .footer-address { font-style: normal; }
-    .footer-link { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 2px 0; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.6; color: var(--dark-muted); transition: color var(--duration-control) ease; }
+    .footer-link { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 2px 0; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.6; color: var(--dark-muted); transition: color var(--duration-control) ease; }
     .footer-link:hover { color: var(--dark-fg); }
     .footer-link--address { align-items: flex-start; }
     .footer-link--address svg { margin-top: 4px; }
     .footer-link--email { word-break: break-all; }
     .footer-link--phone { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
     .footer-link svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--dark-muted); }
-    .footer-original-row { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--dark-border); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.7; letter-spacing: .02em; color: var(--dark-muted); }
+    .footer-original-row { display: flex; justify-content: space-between; align-items: center; gap: 6px 24px; flex-wrap: wrap; padding-top: 16px; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.7; letter-spacing: .02em; color: var(--dark-muted); }
     .footer-credit { text-align: right; }
     .footer-admin-link { border-bottom: 1px solid transparent; color: var(--dark-fg); transition: border-color var(--duration-control) ease; }
     .footer-admin-link:hover { border-bottom-color: currentColor; }
@@ -624,9 +637,8 @@
       .panels:nth-child(n) .panel img { opacity: 1; transform: none; }
       .panel-scrim {
         background:
-          radial-gradient(ellipse 150px 104px at 34px 32px, color-mix(in srgb, var(--scrim-base) 92%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 76%, transparent) 55%, transparent 100%),
-          linear-gradient(to bottom, color-mix(in srgb, var(--scrim-base) 72%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 32%, transparent) 18%, transparent 32%),
-          linear-gradient(to top, color-mix(in srgb, var(--scrim-base) 92%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 86%, transparent) 44%, color-mix(in srgb, var(--scrim-base) 62%, transparent) 64%, transparent 82%);
+          radial-gradient(ellipse 104px 74px at 22px 22px, color-mix(in srgb, var(--scrim-base) 82%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 72%, transparent) 44%, color-mix(in srgb, var(--scrim-base) 28%, transparent) 72%, transparent 100%),
+          linear-gradient(to top, color-mix(in srgb, var(--scrim-base) 84%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 76%, transparent) 44%, color-mix(in srgb, var(--scrim-base) 38%, transparent) 55%, transparent 65%);
       }
       .panel-body { padding: 24px; }
       .panel-copy { inset: auto 24px 20px 24px; }
