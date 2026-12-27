@@ -1,6 +1,9 @@
 /* 瀏覽回報與 GA4（僅官網）：訪客明確同意後才傳送；不帶個資、表單值、網址路徑或參數的來源資訊。 */
 (function () {
   var STORAGE_KEY = 'moran_analytics_consent';
+  var CONSENT_MONTHS = 6;
+  var CLOCK_SKEW = 5 * 60 * 1000;
+  var MAX_TIMER = 2147483647; // setTimeout 上限約 24.8 天，需分段等待
   var VISIT_ENDPOINT = 'https://shop.moranfloral.tw/api/v1/telemetry/pageview';
   var ID_PATTERN = /^G-(?!X+$)[A-Z0-9]{6,12}$/;
   var SAFE_REFERRER = /^(www\.)?(google\.[a-z.]{2,6}|bing\.com|duckduckgo\.com|search\.yahoo\.com|tw\.search\.yahoo\.com|facebook\.com|l\.facebook\.com|lm\.facebook\.com|instagram\.com|l\.instagram\.com|line\.me|shop\.moranfloral\.tw)$/;
@@ -8,21 +11,74 @@
   var loaded = false;
   var pageViewSent = false;
   var visitSent = false;
-  var memoryChoice = null;
+  var memoryRecord = null;
+  var expiryTimer = null;
   var banner = null;
 
+  // 到期日以曆月計算（UTC）；目標月份沒有同一天時取月底。
+  function expiresAt(at) {
+    var date = new Date(at);
+    var day = date.getUTCDate();
+    date.setUTCDate(1);
+    date.setUTCMonth(date.getUTCMonth() + CONSENT_MONTHS);
+    var lastDay = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate();
+    date.setUTCDate(Math.min(day, lastDay));
+    return date.getTime();
+  }
+
+  // 沒有時間戳的舊值、壞資料、未來時間與過期紀錄一律無效。
+  function isValid(record) {
+    if (!record || (record.choice !== 'granted' && record.choice !== 'denied')) return false;
+    if (!Number.isFinite(record.at) || record.at > Date.now() + CLOCK_SKEW) return false;
+    return Date.now() < expiresAt(record.at);
+  }
+
+  function parseRecord(text) {
+    try { return JSON.parse(text); } catch (_error) { return null; }
+  }
+
+  function readRecord() {
+    if (memoryRecord) return memoryRecord;
+    try { return parseRecord(localStorage.getItem(STORAGE_KEY)); } catch (_error) { return null; }
+  }
+
+  // 每次都重新判斷是否過期。
   function readChoice() {
-    if (memoryChoice) return memoryChoice;
-    try { return localStorage.getItem(STORAGE_KEY); } catch (_error) { return null; }
+    var record = readRecord();
+    return isValid(record) ? record.choice : null;
+  }
+
+  function purgeInvalid() {
+    try {
+      var text = localStorage.getItem(STORAGE_KEY);
+      if (text !== null && !isValid(parseRecord(text))) localStorage.removeItem(STORAGE_KEY);
+    } catch (_error) { /* 刪不掉也無妨，讀取時仍判定無效 */ }
   }
 
   function saveChoice(value) {
+    var record = { choice: value, at: Date.now() };
     try {
-      localStorage.setItem(STORAGE_KEY, value);
-      memoryChoice = null;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+      memoryRecord = null;
     } catch (_error) {
-      memoryChoice = value; // 寫不進去時以本頁選擇為準，避免撤回後讀到舊的「同意」
+      memoryRecord = record; // 寫不進去時以本頁選擇為準，避免撤回後讀到舊的「同意」
     }
+  }
+
+  function scheduleExpiry() {
+    clearTimeout(expiryTimer);
+    var record = readRecord();
+    if (isValid(record)) expiryTimer = setTimeout(review, Math.min(expiresAt(record.at) - Date.now(), MAX_TIMER));
+  }
+
+  // 到期計時、分頁喚醒時重新檢查；失效就停送並重新詢問。
+  function review() {
+    purgeInvalid();
+    if (!readChoice()) {
+      stop();
+      showBanner();
+    }
+    scheduleExpiry();
   }
 
   function gtag() { window.dataLayer.push(arguments); }
@@ -71,7 +127,6 @@
 
   function start() {
     if (!id) return;
-    window['ga-disable-' + id] = false;
     if (!loaded) {
       loaded = true;
       window.dataLayer = window.dataLayer || [];
@@ -99,7 +154,6 @@
 
   function stop() {
     if (!id) return;
-    window['ga-disable-' + id] = true;
     var own = ['_ga', '_ga_' + id.slice(2)];
     document.cookie.split(';').forEach(function (item) {
       var name = item.split('=')[0].trim();
@@ -138,6 +192,7 @@
         button.addEventListener('click', function () {
           saveChoice(option[0]);
           apply(option[0]);
+          scheduleExpiry();
           banner.hidden = true;
         });
         actions.append(button);
@@ -172,18 +227,26 @@
     document.addEventListener('auxclick', function (event) { lineClick({ type: 'auxclick', target: event.target, button: event.button }); }, true);
     window.addEventListener('storage', function (event) {
       if (event.key !== STORAGE_KEY && event.key !== null) return; // null：整個儲存被清除
-      memoryChoice = null;
+      memoryRecord = null;
       if (readChoice() !== 'granted') stop();
+      if (readChoice() && banner) banner.hidden = true;
+      scheduleExpiry();
     });
     document.querySelectorAll('[data-analytics-settings]').forEach(function (button) {
       button.hidden = false;
       button.addEventListener('click', showBanner);
     });
+    document.addEventListener('visibilitychange', review);
+    window.addEventListener('pageshow', review);
+    purgeInvalid();
     var choice = readChoice();
     if (choice === 'granted') sendVisit();
-    else if (choice !== 'denied') showBanner();
+    else if (!choice) showBanner();
+    scheduleExpiry();
     id = await loadMeasurementId();
     if (id) {
+      // gtag 每次送出前讀取此旗標，撤回或過期後連自動事件也一併停送。
+      Object.defineProperty(window, 'ga-disable-' + id, { configurable: true, get: function () { return readChoice() !== 'granted'; } });
       if (readChoice() === 'granted') start();
       else stop();
     }

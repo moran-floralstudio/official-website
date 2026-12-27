@@ -21,14 +21,26 @@ class Element {
   all() { return this.children.flatMap(child => [child, ...child.all()]); }
 }
 
-async function load({ id = ID, stored = null, host = 'www.moranfloral.tw', referrer = '', configFails = false, storageThrows = false, writeThrows = false, pathname = '/', cookies = {} } = {}) {
+const NOW = Date.parse('2026-12-28T04:00:00Z');
+const record = (choice, at = NOW) => JSON.stringify({ choice, at: typeof at === 'string' ? Date.parse(at) : at });
+const choiceOf = page => JSON.parse(page.store.get(KEY) ?? 'null')?.choice ?? null;
+
+async function load({ now = NOW, raw, removeThrows = false, id = ID, stored = null, host = 'www.moranfloral.tw', referrer = '', configFails = false, storageThrows = false, writeThrows = false, pathname = '/', cookies = {} } = {}) {
   const head = new Element('head');
   const body = new Element('body');
   const settings = new Element('button');
   settings.hidden = true;
   const listeners = {};
   const windowListeners = {};
-  const store = new Map(stored ? [[KEY, stored]] : []);
+  const initial = raw ?? (stored && record(stored, now));
+  const store = new Map(initial ? [[KEY, initial]] : []);
+  const clock = { now };
+  const timers = new Map();
+  let timerId = 0;
+  class FakeDate extends Date {
+    constructor(...args) { super(...(args.length ? args : [clock.now])); }
+    static now() { return clock.now; }
+  }
   const jar = new Map(Object.entries(cookies));
   const requests = [];
   const visits = [];
@@ -43,10 +55,13 @@ async function load({ id = ID, stored = null, host = 'www.moranfloral.tw', refer
   const window = { addEventListener: (type, fn) => { (windowListeners[type] ||= []).push(fn); } };
   const storage = {
     getItem: key => { if (storageThrows) throw new Error('blocked'); return store.get(key) ?? null; },
-    setItem: (key, value) => { if (storageThrows || writeThrows) throw new Error('blocked'); store.set(key, value); }
+    setItem: (key, value) => { if (storageThrows || writeThrows) throw new Error('blocked'); store.set(key, value); },
+    removeItem: key => { if (storageThrows || removeThrows) throw new Error('blocked'); store.delete(key); }
   };
   const context = {
-    window, document, localStorage: storage, URL,
+    window, document, localStorage: storage, URL, Date: FakeDate,
+    setTimeout: (fn, delay) => { assert.ok(delay >= 0 && delay <= 2147483647, `delay ${delay}`); timers.set(++timerId, { fn, due: clock.now + delay }); return timerId; },
+    clearTimeout: key => { timers.delete(key); },
     location: { hostname: host, origin: `https://${host}`, pathname, search: '?phone=0912345678', hash: '#admin-login' },
     fetch: async (url, options) => {
       if (url === 'https://shop.moranfloral.tw/api/v1/telemetry/pageview') { visits.push(JSON.parse(JSON.stringify(options))); return { ok: true }; }
@@ -58,7 +73,21 @@ async function load({ id = ID, stored = null, host = 'www.moranfloral.tw', refer
   vm.runInNewContext(source, context, { filename: 'analytics.js' });
   await window.moranAnalytics?.ready;
   const api = {
-    window, head, body, settings, store, jar, requests, visits,
+    window, head, body, settings, store, jar, requests, visits, timers,
+    setNow: value => { clock.now = typeof value === 'string' ? Date.parse(value) : value; },
+    // 依序觸發到期的計時器，模擬分頁一直開著
+    advance: value => {
+      const target = Date.parse(value);
+      for (let guard = 0; guard < 1000; guard += 1) {
+        const next = [...timers].sort((a, b) => a[1].due - b[1].due)[0];
+        if (!next || next[1].due > target) break;
+        timers.delete(next[0]);
+        clock.now = next[1].due;
+        next[1].fn();
+      }
+      clock.now = target;
+    },
+    wake: (type = 'visibilitychange') => { [...(listeners[type] || []), ...(windowListeners[type] || [])].forEach(fn => fn({})); },
     bodies: () => visits.map(options => JSON.parse(options.body)),
     scripts: () => head.all().filter(node => node.tag === 'script'),
     banner: () => body.all().find(node => node.attributes.id === 'analyticsConsent'),
@@ -70,7 +99,7 @@ async function load({ id = ID, stored = null, host = 'www.moranfloral.tw', refer
       const link = { href, closest: selector => (selector.startsWith('section') ? { id: section } : link) };
       (listeners[type] || []).forEach(fn => fn({ target: link, button }));
     },
-    storageEvent: (value, key = KEY) => { if (key) store.set(KEY, value); else store.clear(); (windowListeners.storage || []).forEach(fn => fn({ key })); }
+    storageEvent: (value, key = KEY) => { if (key) store.set(KEY, record(value, clock.now)); else store.clear(); (windowListeners.storage || []).forEach(fn => fn({ key })); }
   };
   return api;
 }
@@ -119,7 +148,7 @@ test('拒絕後記住選擇且不載入', async () => {
   page.lineClick();
   page.lead();
   nothingSent(page);
-  assert.equal(page.store.get(KEY), 'denied');
+  assert.equal(choiceOf(page), 'denied');
   assert.equal(page.banner().hidden, true);
   const again = await load({ stored: 'denied' });
   nothingSent(again);
@@ -170,7 +199,7 @@ test('同一次瀏覽只回報一次；撤回後不再傳送', async () => {
   refused.settings.click();
   refused.choose('denied');
   assert.equal(refused.visits.length, 1);
-  assert.equal((await load({ stored: refused.store.get(KEY) })).visits.length, 0);
+  assert.equal((await load({ raw: refused.store.get(KEY) })).visits.length, 0);
 });
 
 test('瀏覽器無法寫入儲存時，撤回仍立即生效', async () => {
@@ -256,6 +285,110 @@ test('localStorage 被封鎖時仍可同意與拒絕', async () => {
   page.choose('granted');
   page.lead();
   assert.equal(page.events('generate_lead').length, 1);
+});
+
+const expired = async options => {
+  const page = await load({ cookies: { _ga: '1' }, ...options });
+  assert.equal(page.visits.length + page.scripts().length + page.commands().length, 0);
+  assert.equal(page.banner()?.hidden, false);
+  assert.equal(page.store.has(KEY), false);
+  page.lineClick();
+  page.lead();
+  assert.equal(page.visits.length + page.commands().length, 0);
+  return page;
+};
+
+for (const choice of ['granted', 'denied']) {
+  test(`${choice} 紀錄滿六個月失效重問，差 1 毫秒仍有效`, async () => {
+    const raw = record(choice, '2026-06-28T04:00:00Z');
+    const before = await load({ raw, now: NOW - 1 });
+    assert.equal(before.banner(), undefined);
+    assert.equal(before.visits.length, choice === 'granted' ? 1 : 0);
+    assert.equal((await expired({ raw, now: NOW })).jar.size, 0);
+  });
+}
+
+test('跨月以曆月計算，月底不溢位（含閏年與跨年）', async () => {
+  for (const [at, expiry] of [
+    ['2026-08-31T10:00:00Z', '2027-02-28T10:00:00Z'],
+    ['2027-08-31T10:00:00Z', '2028-02-29T10:00:00Z'],
+    ['2026-03-31T00:00:00Z', '2026-09-30T00:00:00Z'],
+    ['2026-07-15T23:59:59Z', '2027-01-15T23:59:59Z']
+  ]) {
+    const raw = record('granted', at);
+    assert.equal((await load({ raw, now: Date.parse(expiry) - 1 })).visits.length, 1, `${at} 到期前`);
+    await expired({ raw, now: Date.parse(expiry) });
+  }
+});
+
+test('舊格式與異常紀錄一律視為未選擇並重問', async () => {
+  for (const raw of ['granted', 'denied', '{', 'null', '[]', '"granted"', '{"choice":"granted"}', `{"choice":"granted","at":"${NOW}"}`, '{"choice":"granted","at":null}', '{"choice":"granted","at":1e999}', record('yes'), record('granted', NOW + 86_400_000), record('granted', -1)]) {
+    await expired({ raw });
+  }
+});
+
+test('時鐘些微超前仍接受；儲存無法刪除時過期紀錄仍無效', async () => {
+  assert.equal((await load({ raw: record('granted', NOW + 60_000) })).visits.length, 1);
+  const page = await load({ raw: record('granted', '2026-01-01T00:00:00Z'), removeThrows: true });
+  page.lead();
+  assert.equal(page.visits.length + page.scripts().length, 0);
+  assert.equal(page.banner().hidden, false);
+});
+
+test('長開頁面到期後自動停送、清除 cookie 並重問；再同意才恢復且不重送瀏覽', async () => {
+  const page = await load({ cookies: { _ga: '1' } });
+  page.choose('granted');
+  page.advance('2027-06-28T03:59:59Z');
+  assert.equal(page.banner().hidden, true);
+  assert.equal(page.window[`ga-disable-${ID}`], false);
+  page.advance('2027-06-28T04:00:00Z');
+  assert.equal(page.banner().hidden, false);
+  assert.equal(page.window[`ga-disable-${ID}`], true);
+  assert.equal(page.store.has(KEY), false);
+  assert.equal(page.jar.size, 0);
+  page.lineClick();
+  page.lead();
+  assert.equal(page.events('line_click').length + page.events('generate_lead').length, 0);
+  page.choose('granted');
+  page.lead();
+  assert.equal(page.events('generate_lead').length, 1);
+  assert.equal(page.events('page_view').length, 1);
+  assert.equal(page.visits.length, 1);
+});
+
+test('計時器被暫停時：停送立即生效，喚醒頁面後重問', async () => {
+  for (const type of ['visibilitychange', 'pageshow']) {
+    const page = await load({ stored: 'granted' });
+    page.setNow('2027-07-01T00:00:00Z');
+    assert.equal(page.window[`ga-disable-${ID}`], true); // gtag 自動事件也讀這個值
+    page.lead();
+    page.lineClick();
+    assert.equal(page.events('generate_lead').length + page.events('line_click').length, 0);
+    page.wake(type);
+    assert.equal(page.banner().hidden, false);
+  }
+});
+
+test('無 GA ID 時到期與重新同意同樣適用於商城回報', async () => {
+  const page = await load({ id: null, raw: record('granted', '2026-06-28T04:00:00Z') });
+  assert.equal(page.visits.length, 0);
+  page.choose('granted');
+  assert.equal(page.visits.length, 1);
+  assert.equal(page.scripts().length, 0);
+});
+
+test('重新選擇會重新起算六個月', async () => {
+  const page = await load({ raw: record('granted', '2026-07-01T00:00:00Z') });
+  page.settings.click();
+  page.choose('granted');
+  page.advance('2027-03-01T00:00:00Z');
+  assert.equal(page.window[`ga-disable-${ID}`], false);
+});
+
+test('隱私告知載明保存期限且不宣稱自動刪除', async () => {
+  const privacy = await read('privacy.html');
+  for (const text of ['2 年', '14 個月', '6 個月', '利用期間', '利用地區']) assert.ok(privacy.includes(text), text);
+  assert.doesNotMatch(privacy.replaceAll('不會自動刪除', ''), /自動(刪除|清除|銷毀)/);
 });
 
 test('設定端點只回傳格式正確的 ID', async () => {

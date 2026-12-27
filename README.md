@@ -98,7 +98,7 @@ wrangler pages secret put BOOKING_WEBHOOK_URL --project-name <Cloudflare-Pages-�
 
 ## Google Analytics 4（僅官網）
 
-在 Cloudflare Pages 專案的正式環境變數設定 `GA4_MEASUREMENT_ID`（`G-` 開頭的正式評估 ID）後重新部署。缺值或格式不符時停用 GA4。只在 `www.moranfloral.tw` 運作，訪客按「同意」後才載入 gtag。同一個同意也控制送往商城的首頁瀏覽回報（`assets/analytics.js`），沒有 GA ID 仍會顯示詢問；回報只含固定路徑 `/` 與來源網域，不帶 Referer 標頭。事件：`page_view`、`line_click`（`link_location`）、`generate_lead`（表單確認成功）。
+在 Cloudflare Pages 專案的正式環境變數設定 `GA4_MEASUREMENT_ID`（`G-` 開頭的正式評估 ID）後重新部署。缺值或格式不符時停用 GA4。只在 `www.moranfloral.tw` 運作，訪客按「同意」後才載入 gtag。同一個同意也控制送往商城的首頁瀏覽回報（`assets/analytics.js`），沒有 GA ID 仍會顯示詢問；回報只含固定路徑 `/` 與來源網域，不帶 Referer 標頭。同意與拒絕紀錄滿 6 個曆月失效並重問。`/privacy` 所載保存期限（預約 2 年、瀏覽回報與日報 14 個月）沒有程式化的刪除機制，需另行建立。事件：`page_view`、`line_click`（`link_location`）、`generate_lead`（表單確認成功）。
 
 啟用前必須在 GA4 資料串流**關閉整個「加強型評估」**（外連點擊、表單互動等會自動蒐集，程式無法代為關閉），並確認「使用者提供的資料」蒐集與 Google 信號未開啟。停用方式：移除該環境變數並重新部署。
 
