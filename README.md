@@ -96,6 +96,12 @@ wrangler pages secret put BOOKING_WEBHOOK_URL --project-name <Cloudflare-Pages-�
 
 前端呼叫同網域 `POST /api/booking`。函式會驗證欄位、限制內容長度、攔截蜜罐欄位與過快送出，並等待上游回應；只有上游回傳 2xx 才會在畫面顯示成功及諮詢單號。
 
+## Google Analytics 4（僅官網）
+
+在 Cloudflare Pages 專案的正式環境變數設定 `GA4_MEASUREMENT_ID`（`G-` 開頭的正式評估 ID）後重新部署。缺值或格式不符時完全停用，也不顯示同意詢問。只在 `www.moranfloral.tw` 運作，訪客按「同意」後才載入 gtag。事件：`page_view`、`line_click`（`link_location`）、`generate_lead`（表單確認成功）。
+
+啟用前必須在 GA4 資料串流**關閉整個「加強型評估」**（外連點擊、表單互動等會自動蒐集，程式無法代為關閉），並確認「使用者提供的資料」蒐集與 Google 信號未開啟。停用方式：移除該環境變數並重新部署。
+
 ## 本機檢查
 
 含管理編輯功能的本機頁面：

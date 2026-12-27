@@ -141,12 +141,12 @@ async function handleApi(request, response, url) {
 }
 
 async function serveStatic(request, response, url) {
-  const routes = new Set(['/', '/index.html', '/robots.txt', '/sitemap.xml']);
-  if (!routes.has(url.pathname) && !url.pathname.startsWith('/assets/')) {
+  const routes = new Set(['/', '/index.html', '/robots.txt', '/sitemap.xml', '/privacy.html']);
+  if (!routes.has(url.pathname) && url.pathname !== '/privacy' && !url.pathname.startsWith('/assets/')) {
     response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     return response.end('Not found');
   }
-  const relative = url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname.slice(1));
+  const relative = url.pathname === '/' ? 'index.html' : url.pathname === '/privacy' ? 'privacy.html' : decodeURIComponent(url.pathname.slice(1));
   const filePath = resolve(siteRoot, relative);
   if (filePath !== siteRoot && !filePath.startsWith(siteRoot + sep)) {
     response.writeHead(403);
