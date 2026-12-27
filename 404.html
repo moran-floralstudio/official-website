@@ -10,35 +10,105 @@
     都當成重複的首頁（soft 404）。
   -->
   <meta name="robots" content="noindex">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/brand/moran-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/brand/moran-icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC&family=Noto+Sans+TC&family=Cormorant+Garamond&display=swap">
+  <link id="googleFontsCss" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC&family=Noto+Sans+TC&family=Cormorant+Garamond&display=swap" rel="stylesheet" media="print">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC&family=Noto+Sans+TC&family=Cormorant+Garamond&display=swap" rel="stylesheet"></noscript>
+  <script>
+    (function () {
+      var link = document.getElementById('googleFontsCss');
+      if (!link) return;
+      function activate() { link.media = 'all'; }
+      if (link.sheet) activate();
+      else link.addEventListener('load', activate, { once: true });
+    })();
+  </script>
   <style>
-    :root { color-scheme: light; --paper: #e9e4da; --ink: #14120f; --muted: rgba(20, 18, 15, .6); --line: rgba(20, 18, 15, .14); }
+    :root {
+      --moran-blue: #314152;
+      --moran-blue-deep: #22303d;
+      --moran-cream: #f7f5f0;
+      --moran-paper: #e9e4da;
+      --moran-ink: #2e3438;
+      --moran-text-secondary: #5a6167;
+      --moran-field-border: #6f7e8c;
+      --moran-font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+      --moran-font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --moran-font-display: "Cormorant Garamond", Georgia, serif;
+      --moran-size-section: 32px;
+      --moran-size-section-mobile: 25px;
+      --moran-size-body: 16px;
+      --moran-leading-body: 1.8;
+      --moran-size-control: 15px;
+      --moran-size-note: 14px;
+      --moran-radius: 2px;
+      --moran-button-height: 52px;
+      --moran-button-height-small: 44px;
+
+      color-scheme: light;
+      --background: var(--moran-paper);
+      --foreground: var(--moran-blue);
+      --ink: var(--moran-ink);
+      --muted: var(--moran-text-secondary);
+      --primary: var(--moran-blue);
+      --primary-foreground: var(--moran-cream);
+      --primary-hover: var(--moran-blue-deep);
+      --border-control: var(--moran-field-border);
+      --focus-ring: var(--moran-blue);
+    }
     @media (prefers-color-scheme: dark) {
-      :root { color-scheme: dark; --paper: #14120f; --ink: #ede8de; --muted: rgba(237, 232, 222, .6); --line: rgba(237, 232, 222, .14); }
+      :root {
+        color-scheme: dark;
+        --background: var(--moran-blue-deep);
+        --foreground: var(--moran-cream);
+        --ink: var(--moran-cream);
+        --muted: var(--moran-paper);
+        --primary: var(--moran-cream);
+        --primary-foreground: var(--moran-blue-deep);
+        --primary-hover: var(--moran-paper);
+        --border-control: color-mix(in srgb, var(--moran-cream) 65%, transparent);
+        --focus-ring: var(--moran-cream);
+      }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px 16px;
-      background: var(--paper); color: var(--ink);
-      font-family: "Noto Serif TC", "PMingLiU", serif; font-weight: 300; line-height: 2; text-align: center;
+      background: var(--background); color: var(--ink);
+      font-family: var(--moran-font-sans); font-size: var(--moran-size-body); font-weight: 400; line-height: var(--moran-leading-body); text-align: center;
     }
-    .code { font-size: 13px; letter-spacing: .4em; color: var(--muted); }
-    h1 { margin: 12px 0 8px; font-size: clamp(24px, 5vw, 34px); font-weight: 300; letter-spacing: .12em; }
+    :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+    .brand-logo { display: inline-flex; align-items: center; justify-content: center; height: 24px; color: var(--foreground); margin-bottom: 28px; }
+    .brand-logo svg { height: 100%; width: auto; display: block; }
+    .code { font-family: var(--moran-font-display); font-variant-numeric: lining-nums; font-weight: 400; font-size: var(--moran-size-note); letter-spacing: .24em; color: var(--muted); }
+    h1 { margin: 12px 0 12px; font-family: var(--moran-font-serif); font-size: var(--moran-size-section-mobile); font-weight: 400; line-height: 1.45; letter-spacing: .06em; color: var(--foreground); }
+    @media (min-width: 768px) {
+      h1 { font-size: var(--moran-size-section); }
+    }
     p { margin: 0 0 32px; color: var(--muted); }
-    nav { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: center; }
-    a { color: inherit; text-decoration: none; padding-bottom: 4px; border-bottom: 1px solid var(--line); letter-spacing: .1em; }
-    a:hover, a:focus-visible { border-color: currentColor; }
+    nav { display: flex; flex-wrap: wrap; gap: 12px 16px; justify-content: center; align-items: center; }
+    a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--moran-button-height-small); padding: 0 20px; border-radius: var(--moran-radius); border: 1px solid var(--border-control); color: var(--foreground); text-decoration: none; font-size: var(--moran-size-note); letter-spacing: .06em; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
+    a:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); border-color: var(--primary); }
+    a.primary { min-height: var(--moran-button-height); padding: 0 28px; font-size: var(--moran-size-control); background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    a.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
   </style>
 </head>
 <body>
   <main>
+    <span class="brand-logo" aria-hidden="true">
+      <svg viewBox="0 0 208 93" fill="currentColor" aria-hidden="true" focusable="false"><use href="/assets/brand/moran-logo.svg#moran-logo-zh"></use></svg>
+      <svg viewBox="208 0 847 93" fill="currentColor" aria-hidden="true" focusable="false"><use href="/assets/brand/moran-logo.svg#moran-logo-en"></use></svg>
+    </span>
     <div class="code">404</div>
     <h1>找不到這個頁面</h1>
     <p>網址可能已經變更，或是輸入時少了幾個字。</p>
     <nav aria-label="返回">
-      <a href="/">回到默藍首頁</a>
+      <a class="primary" href="/">回到默藍首頁</a>
       <a href="/#services">花藝服務</a>
-      <a href="https://shop.moranfloral.tw/">線上花禮店</a>
+      <a href="https://shop.moranfloral.tw/">商城</a>
     </nav>
   </main>
 </body>

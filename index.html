@@ -19,11 +19,24 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.moranfloral.tw/">
   <link rel="alternate" hreflang="zh-Hant-TW" href="https://www.moranfloral.tw/">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/images/hero/hero-main-v2-1440.webp" imagesrcset="/assets/images/hero/hero-main-v2-780.webp 780w, /assets/images/hero/hero-main-v2-1440.webp 1440w" imagesizes="(max-width: 960px) calc(100vw - 44px), min(760px, 48vw)" as="image" type="image/webp" fetchpriority="high">
+  <link rel="icon" href="/assets/brand/moran-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/brand/moran-icon-180.png">
+  <link rel="preload" href="/assets/images/hero/hero-main-v2-1440.webp" imagesrcset="/assets/images/hero/hero-main-v2-780.webp 780w, /assets/images/hero/hero-main-v2-1440.webp 1440w" imagesizes="(max-width: 960px) calc(100vw - 32px), min(760px, 48vw)" as="image" type="image/webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+TC:wght@200;300;400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC&family=Noto+Sans+TC&family=Cormorant+Garamond&display=swap">
+  <link id="googleFontsCss" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC&family=Noto+Sans+TC&family=Cormorant+Garamond&display=swap" rel="stylesheet" media="print">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC&family=Noto+Sans+TC&family=Cormorant+Garamond&display=swap" rel="stylesheet"></noscript>
+  <script>
+    (function () {
+      var link = document.getElementById('googleFontsCss');
+      if (!link) return;
+      function activate() { link.media = 'all'; }
+      if (link.sheet) activate();
+      else link.addEventListener('load', activate, { once: true });
+    })();
+  </script>
   <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
   <!--
     結構化資料。Organization 的 @id 與線上商店（shop.moranfloral.tw）共用，
@@ -42,7 +55,7 @@
         "alternateName": ["Moran Floral Studio", "MORAN", "默藍花藝"],
         "url": "https://www.moranfloral.tw/",
         "image": "https://www.moranfloral.tw/assets/images/hero/hero-og-v1.jpg",
-        "logo": "https://www.moranfloral.tw/assets/favicon.svg",
+        "logo": "https://www.moranfloral.tw/assets/brand/moran-icon.svg",
         "slogan": "把花開的瞬間，留在日常裡",
         "description": "默藍花藝設計以日式侘寂美學，順應花材與枝葉的自然姿態，提供空間花藝陳列、婚禮花藝設計、客製花禮訂製與實體花藝課程的預約諮詢；花材、尺寸與報價依需求逐案確認。另設線上商店販售不凋花、永生花與乾燥花禮。",
         "knowsAbout": ["空間花藝", "婚禮花藝", "捧花", "客製花禮", "企業贈禮", "花藝課程", "侘寂美學", "不凋花", "永生花", "乾燥花"],
@@ -120,324 +133,479 @@
   }
   </script>
   <style>
+    /* 品牌色票與字級：與商城共用同一組變數名稱（視覺統一規格 v2）。 */
+    :root {
+      --moran-blue: #314152; /* 默藍：標題、主按鈕、焦點框 */
+      --moran-blue-deep: #22303d; /* 深默藍：公告列、深色區塊、頁尾、滑過 */
+      --moran-cream: #f7f5f0; /* 米白：亮表面、深色底與深色模式上的文字與焦點框 */
+      --moran-paper: #e9e4da; /* 紙色：官網底色 */
+      --moran-ink: #2e3438; /* 墨色：內文 */
+      --moran-text-secondary: #5a6167; /* 次要文字：紙色上 4.96:1、米白上 5.77:1 */
+      --moran-field-border: #6f7e8c; /* 輸入框邊線：紙色上 3.29:1、米白上 3.83:1 */
+
+      --moran-font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif; /* 標題，400 */
+      --moran-font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif; /* 內文，400 */
+      --moran-font-display: "Cormorant Garamond", Georgia, serif; /* 英文裝飾，400 */
+
+      --moran-size-hero: 64px; /* 首屏標題（桌機） */
+      --moran-size-hero-mobile: 36px; /* 首屏標題（手機） */
+      --moran-size-section: 32px; /* 區塊標題（桌機） */
+      --moran-size-section-mobile: 25px; /* 區塊標題（手機） */
+      --moran-size-item: 18px; /* 小標（桌機） */
+      --moran-size-item-mobile: 16px; /* 小標（手機） */
+      --moran-size-body: 16px; /* 內文 */
+      --moran-leading-body: 1.8;
+      --moran-size-control: 15px; /* 按鈕 */
+      --moran-size-note: 14px; /* 導覽、說明 */
+      --moran-size-badge: 12px; /* 徽章與英文裝飾 */
+
+      --moran-radius: 2px;
+      --moran-button-height: 52px; /* 主要行動按鈕 */
+      --moran-button-height-small: 44px; /* 頁首與小型按鈕 */
+    }
+
     :root {
       color-scheme: light;
-      --paper: #e9e4da;
-      --ink: #14120f;
-      --muted: rgba(20, 18, 15, .72);
-      --faint: rgba(20, 18, 15, .65);
-      --line: rgba(20, 18, 15, .18);
-      --control-line: rgba(20, 18, 15, .36);
-      --sumi: #14120f;
-      --sumi-ink: #ede8de;
-      --sumi-muted: rgba(237, 232, 222, .72);
-      --sumi-faint: rgba(237, 232, 222, .65);
-      --sumi-line: rgba(233, 228, 218, .2);
-      --accent: #3f5044;
-      --error: #9b2c2c;
-      --img-bg: #d6d0c4;
-      --shadow: 0 30px 80px rgba(0, 0, 0, .3);
-      --serif: "Noto Serif TC", "PMingLiU", serif;
-      --display: "Cormorant Garamond", "Noto Serif TC", serif;
-      --sans: "Jost", "Noto Sans TC", system-ui, sans-serif;
-      --ease: cubic-bezier(.16, .84, .3, 1);
-      --max: 1560px;
-      --pad: 44px;
+      --background: var(--moran-paper);
+      --surface: var(--moran-cream);
+      --surface-alt: color-mix(in srgb, var(--moran-paper) 50%, var(--moran-cream));
+      --foreground: var(--moran-blue);
+      --ink: var(--moran-ink);
+      --muted: var(--moran-text-secondary);
+      --faint: var(--moran-text-secondary);
+      --primary: var(--moran-blue);
+      --primary-foreground: var(--moran-cream);
+      --primary-hover: var(--moran-blue-deep);
+      --border: color-mix(in srgb, var(--moran-blue) 16%, var(--moran-paper));
+      --border-control: var(--moran-field-border);
+      --focus-ring: var(--moran-blue);
+      --dark-bg: var(--moran-blue-deep);
+      --dark-surface: var(--moran-blue);
+      --dark-fg: var(--moran-cream);
+      --dark-muted: var(--moran-paper);
+      --dark-border: color-mix(in srgb, var(--moran-cream) 20%, transparent);
+      --dark-control-border: color-mix(in srgb, var(--moran-cream) 65%, transparent);
+      --scrim-base: var(--moran-blue-deep);
+      --destructive-foreground: #8a5348;
+      --error: var(--destructive-foreground);
+      --img-bg: color-mix(in srgb, var(--moran-blue) 12%, var(--moran-paper));
+      --shadow: 0 24px 64px color-mix(in srgb, var(--moran-blue-deep) 28%, transparent);
+      --ease: cubic-bezier(.22, .61, .36, 1);
+      --duration-control: 160ms;
+      --content-max: 1360px;
+      --page-px: 16px;
+    }
+    @media (min-width: 768px) {
+      :root { --page-px: 48px; }
     }
     html.dark {
       color-scheme: dark;
-      --paper: #14120f;
-      --ink: #ede8de;
-      --muted: rgba(237, 232, 222, .72);
-      --faint: rgba(237, 232, 222, .65);
-      --line: rgba(237, 232, 222, .18);
-      --control-line: rgba(237, 232, 222, .38);
-      --sumi: #0b0a08;
-      --accent: #9ab0a0;
-      --error: #f09090;
-      --img-bg: #2a2620;
+      --background: var(--moran-blue-deep);
+      --surface: var(--moran-blue);
+      --surface-alt: color-mix(in srgb, var(--moran-blue) 60%, var(--moran-blue-deep));
+      --foreground: var(--moran-cream);
+      --ink: var(--moran-cream);
+      --muted: var(--moran-paper);
+      --faint: var(--moran-paper);
+      --primary: var(--moran-cream);
+      --primary-foreground: var(--moran-blue-deep);
+      --primary-hover: var(--moran-paper);
+      --border: color-mix(in srgb, var(--moran-cream) 20%, var(--moran-blue-deep));
+      --border-control: color-mix(in srgb, var(--moran-cream) 62%, var(--moran-blue-deep));
+      --focus-ring: var(--moran-cream);
+      --dark-bg: color-mix(in srgb, var(--moran-blue) 38%, var(--moran-blue-deep));
+      --dark-surface: var(--moran-blue);
+      --error: color-mix(in srgb, var(--destructive-foreground) 32%, var(--moran-cream));
+      --img-bg: var(--moran-blue);
     }
+    [data-tone="dark"] {
+      --focus-ring: var(--moran-cream);
+    }
+
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-font-smoothing: antialiased; }
     body {
       margin: 0;
       overflow-x: hidden;
-      background: var(--paper);
+      background: var(--background);
       color: var(--ink);
-      font-family: var(--serif);
-      font-size: 16px;
-      font-weight: 300;
-      line-height: 1.95;
-      transition: background-color .8s ease, color .8s ease;
+      font-family: var(--moran-font-sans);
+      font-size: var(--moran-size-body);
+      font-weight: 400;
+      line-height: var(--moran-leading-body);
+      transition: background-color .4s ease, color .4s ease;
     }
     body.modal-open { overflow: hidden; }
-    h1, h2, h3 { margin: 0; font-weight: 200; }
+    h1, h2, h3, h4 { margin: 0; font-family: var(--moran-font-serif); font-weight: 400; color: var(--foreground); }
     p { margin: 0; }
     a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
+    img { display: block; max-width: 100%; border-radius: 0; }
     button, input, select, textarea { font: inherit; color: inherit; }
     button { cursor: pointer; }
     button:disabled { cursor: wait; opacity: .6; }
-    ::selection { background: var(--ink); color: var(--paper); }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .skip-link { position: fixed; top: -80px; left: 16px; z-index: 120; min-height: 44px; display: inline-flex; align-items: center; padding: 10px 18px; background: var(--ink); color: var(--paper); font: 400 14px/1 var(--sans); letter-spacing: .14em; }
+    ::selection { background: var(--primary); color: var(--primary-foreground); }
+    :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+    .skip-link { position: fixed; top: -80px; left: 16px; z-index: 120; min-height: var(--moran-button-height-small); display: inline-flex; align-items: center; padding: 10px 18px; border-radius: var(--moran-radius); background: var(--primary); color: var(--primary-foreground); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); letter-spacing: .08em; }
     .skip-link:focus { top: 12px; }
-    .container { width: min(var(--max), calc(100% - var(--pad) * 2)); margin-inline: auto; }
-    .eyebrow { display: block; font: 400 12px/1.6 var(--sans); letter-spacing: .28em; color: var(--faint); text-transform: uppercase; }
-    .section-title { margin-top: 22px; font-size: clamp(32px, 4.6vw, 68px); line-height: 1.18; letter-spacing: .06em; }
-    .section-lead { max-width: 44em; margin-top: 24px; color: var(--muted); font-size: 16px; line-height: 2; }
-    .section { padding: clamp(90px, 12vw, 170px) 0 0; }
+    .container { width: 100%; max-width: var(--content-max); margin-inline: auto; padding-inline: var(--page-px); }
+    .eyebrow { display: block; font-family: var(--moran-font-display); font-weight: 400; font-size: var(--moran-size-badge); line-height: 1.6; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; }
+    .section-title { margin-top: 14px; font-family: var(--moran-font-serif); font-weight: 400; font-size: var(--moran-size-section-mobile); line-height: 1.45; letter-spacing: .04em; color: var(--foreground); }
+    .section-lead { max-width: 44em; margin-top: 18px; color: var(--muted); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-body); line-height: var(--moran-leading-body); }
+    .section { padding: clamp(72px, 9vw, 128px) 0 0; }
+    @media (min-width: 768px) {
+      .eyebrow { font-size: var(--moran-size-note); }
+      .section-title { font-size: var(--moran-size-section); line-height: 1.4; }
+    }
 
     /* ── 質感疊層 ───────────────────────────── */
     .grain {
-      position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
+      position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .04; mix-blend-mode: multiply;
       background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
     }
-    html.dark .grain { mix-blend-mode: screen; opacity: .035; }
+    html.dark .grain { mix-blend-mode: screen; opacity: .03; }
 
-    .reveal:where(.pending) { opacity: 0; transform: translateY(34px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); }
+    .reveal:where(.pending) { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
     .reveal.in { opacity: 1; transform: none; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
-    @keyframes slitOpen { from { clip-path: inset(0 46% 0 46%); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
     @keyframes ruleIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     @keyframes drift { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(0, -14px, 0) rotate(.6deg); } }
 
-    /* ── 公告與導覽 ──────────────────────────────── */
-    .announcement { padding: 10px 20px; background: var(--sumi); color: var(--sumi-ink); text-align: center; font: 400 14px/1.5 var(--sans); letter-spacing: .12em; }
-    .nav { position: sticky; top: 0; z-index: 70; padding: 14px 0; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(8px); transition: padding .5s var(--ease), background-color .5s ease, border-color .5s ease; border-bottom: 1px solid var(--line); }
-    .nav.scrolled { padding: 10px 0; background: color-mix(in srgb, var(--paper) 96%, transparent); }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-    .brand { display: inline-flex; align-items: baseline; gap: 12px; min-height: 44px; padding: 6px 0; flex-shrink: 0; }
-    .brand-name { font-size: 20px; font-weight: 300; letter-spacing: .36em; white-space: nowrap; }
-    .brand-en { font: 400 12px/1 var(--sans); letter-spacing: .24em; color: var(--faint); text-transform: uppercase; white-space: nowrap; }
-    .nav-links { display: flex; align-items: center; gap: 22px; }
-    .nav-links a { display: inline-flex; align-items: center; min-height: 44px; font: 400 14px/1 var(--sans); letter-spacing: .12em; color: var(--ink); white-space: nowrap; transition: opacity .3s ease; }
-    .nav-links a:active { opacity: .68; }
+    /* ── 公告與頁首導覽 ──────────────────────────── */
+    .announcement { padding: 8px var(--page-px); background: var(--moran-blue-deep); color: var(--moran-cream); text-align: center; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.6; letter-spacing: .04em; }
+    html.dark .announcement { border-bottom: 1px solid var(--border); }
+    .nav { position: sticky; top: 0; z-index: 70; background: var(--background); border-bottom: 1px solid var(--border); transition: background-color .3s ease, border-color .3s ease; }
+    .nav.scrolled { background: color-mix(in srgb, var(--background) 96%, transparent); backdrop-filter: blur(8px); }
+    .nav-inner { display: flex; align-items: center; gap: 24px; height: 56px; }
+    @media (min-width: 768px) {
+      .nav-inner { height: 78px; }
+    }
+    @media (min-width: 1024px) {
+      .nav-inner { gap: 32px; }
+    }
+    .brand { display: inline-flex; align-items: center; min-height: var(--moran-button-height-small); flex-shrink: 0; color: var(--foreground); }
+    .brand-logo { display: inline-flex; align-items: center; height: 22px; flex: none; }
+    .brand-logo svg { height: 100%; width: auto; display: block; }
+    .nav .brand-logo-en { display: none; }
+    @media (min-width: 1280px) {
+      .nav .brand-logo-en { display: block; }
+    }
+    .nav-links { display: none; align-items: center; gap: 20px; }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+    @media (min-width: 1024px) {
+      .nav-links { gap: 28px; }
+    }
+    .nav-links a { display: inline-flex; align-items: center; min-height: var(--moran-button-height-small); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.5; letter-spacing: .04em; color: var(--ink); white-space: nowrap; transition: color var(--duration-control) ease; }
+    .nav-links a:hover { color: var(--foreground); }
     .underline { position: relative; }
-    .underline::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
+    .underline::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease); }
     .underline:hover::after, .underline:focus-visible::after { transform: scaleX(1); transform-origin: left; }
-    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .theme-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; white-space: nowrap; border: 1px solid var(--control-line); background: transparent; color: var(--ink); font: 400 14px/1 var(--sans); letter-spacing: .1em; transition: background-color .35s ease, border-color .35s ease, transform .2s ease; }
-    .theme-btn:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); border-color: var(--ink); }
-    .theme-btn:active { background: color-mix(in srgb, var(--ink) 16%, transparent); transform: translateY(1px); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 28px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font: 400 15px/1.2 var(--sans); letter-spacing: .16em; white-space: nowrap; transition: transform .35s var(--ease), background-color .35s ease, color .35s ease, border-color .35s ease, opacity .25s ease; }
-    .btn:hover { transform: translateY(-2px); opacity: .92; }
-    .btn:active { transform: translateY(0); opacity: .82; }
-    .btn-outline { background: transparent; color: var(--ink); border-color: var(--control-line); }
-    .btn-outline:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); border-color: var(--ink); opacity: 1; }
-    .btn-outline:active { background: color-mix(in srgb, var(--ink) 16%, transparent); border-color: var(--ink); }
-    .btn-sm { min-height: 44px; padding: 10px 20px; font-size: 14px; letter-spacing: .16em; }
-    .btn-line { background: transparent; color: var(--sumi-ink); border-color: rgba(233, 228, 218, .55); }
-    .btn-line:hover { background: rgba(233, 228, 218, .12); border-color: var(--sumi-ink); opacity: 1; }
-    .btn-line:active { background: rgba(233, 228, 218, .22); }
-    .menu-btn { display: none; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 10px; border: 1px solid var(--control-line); background: transparent; color: var(--ink); transition: background-color .3s ease, border-color .3s ease; }
-    .menu-btn:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); border-color: var(--ink); }
-    .menu-btn:active { background: color-mix(in srgb, var(--ink) 16%, transparent); }
-    .menu-btn svg { width: 22px; height: 22px; }
-    .mobile-menu { display: none; padding: 8px var(--pad) 20px; background: var(--paper); border-top: 1px solid var(--line); }
-    .mobile-menu.open { display: grid; gap: 4px; }
-    .mobile-menu a { display: flex; align-items: center; min-height: 44px; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 400 15px/1.3 var(--sans); letter-spacing: .12em; }
-    .mobile-menu a:active { opacity: .7; }
-    .mobile-menu .mobile-theme-btn { display: none; margin-top: 12px; width: 100%; min-height: 48px; }
-    .mobile-menu .btn { margin-top: 12px; width: 100%; }
-    /* 商城是另一個網站，不是頁內章節：不編號，用細線和章節隔開 */
-    .nav-shop { padding-left: 22px; border-left: 1px solid var(--line); }
-    .nav-shop::after { left: 22px; }
-    .mobile-menu .mobile-shop { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 12px; color: var(--ink); }
-    .mobile-shop span { color: var(--faint); font-size: 14px; letter-spacing: .06em; }
+    .nav-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .theme-btn { display: none; align-items: center; justify-content: center; min-height: var(--moran-button-height-small); padding: 0 14px; white-space: nowrap; border: 1px solid var(--border-control); border-radius: var(--moran-radius); background: transparent; color: var(--foreground); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1; letter-spacing: .04em; transition: background-color var(--duration-control) ease, border-color var(--duration-control) ease, color var(--duration-control) ease; }
+    @media (min-width: 768px) {
+      .theme-btn { display: inline-flex; }
+    }
+    .theme-btn:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); border-color: var(--primary); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--moran-button-height); padding: 0 28px; border: 1px solid var(--primary); border-radius: var(--moran-radius); background: var(--primary); color: var(--primary-foreground); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-control); line-height: 1.2; letter-spacing: .08em; white-space: nowrap; transition: background-color var(--duration-control) ease, color var(--duration-control) ease, border-color var(--duration-control) ease; }
+    .btn:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-outline { background: transparent; color: var(--primary); border-color: var(--primary); }
+    .btn-outline:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); border-color: var(--primary-hover); color: var(--primary-hover); }
+    html.dark .btn-outline { border-color: var(--dark-control-border); color: var(--dark-fg); }
+    html.dark .btn-outline:hover { background: color-mix(in srgb, var(--dark-fg) 12%, transparent); border-color: var(--dark-fg); color: var(--dark-fg); }
+    .btn-sm { min-height: var(--moran-button-height-small); padding: 0 20px; font-size: var(--moran-size-note); letter-spacing: .08em; }
+    .btn-line { background: transparent; color: var(--dark-fg); border-color: var(--dark-control-border); }
+    .btn-line:hover { background: color-mix(in srgb, var(--dark-fg) 12%, transparent); border-color: var(--dark-fg); color: var(--dark-fg); }
+    .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: var(--moran-button-height-small); height: var(--moran-button-height-small); padding: 0; border: 1px solid var(--border-control); border-radius: var(--moran-radius); background: transparent; color: var(--foreground); transition: background-color var(--duration-control) ease, border-color var(--duration-control) ease; }
+    @media (min-width: 768px) {
+      .menu-btn { display: none; }
+    }
+    .menu-btn:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); border-color: var(--primary); }
+    .menu-btn svg { width: 20px; height: 20px; }
+    .mobile-menu { display: none; padding: 8px 0 20px; background: var(--background); border-top: 1px solid var(--border); }
+    .mobile-menu.open { display: block; }
+    @media (min-width: 768px) {
+      .mobile-menu.open { display: none; }
+    }
+    .mobile-menu-inner { display: grid; gap: 4px; }
+    .mobile-menu a { display: flex; align-items: center; min-height: var(--moran-button-height-small); padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--ink); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-control); line-height: 1.4; letter-spacing: .04em; }
+    .mobile-menu .mobile-theme-btn { display: inline-flex; margin-top: 12px; width: 100%; min-height: var(--moran-button-height-small); }
+    .mobile-menu .btn { margin-top: 10px; width: 100%; }
+    .nav-shop { padding-left: 20px; border-left: 1px solid var(--border); }
+    .nav-shop::after { left: 20px; }
+    @media (min-width: 1024px) {
+      .nav-shop { padding-left: 28px; }
+      .nav-shop::after { left: 28px; }
+    }
 
     /* ── Hero ───────────────────────────────────── */
     .hero { position: relative; overflow: hidden; padding: clamp(28px, 4.5vh, 56px) 0 clamp(40px, 6vh, 72px); }
-    .hero-ghost { position: absolute; right: -4vw; top: -2vh; z-index: 0; font-size: min(56vh, 46vw); line-height: .82; font-weight: 200; opacity: .045; pointer-events: none; user-select: none; animation: drift 18s ease-in-out infinite; }
-    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 68px); align-items: center; }
-    .hero-content { min-width: 0; animation: fadeUp 1s .05s both; }
-    .hero-tag { display: inline-block; margin-bottom: 16px; font: 400 12px/1.4 var(--sans); letter-spacing: .34em; color: var(--faint); text-transform: uppercase; }
-    .hero h1 { display: flex; flex-wrap: wrap; align-items: baseline; font-size: clamp(32px, 3.8vw, 58px); line-height: 1.24; letter-spacing: .04em; }
-    .hero h1 .em { font-size: 1em; letter-spacing: .02em; color: var(--ink); }
-    .hero h1 .de { font-size: .56em; letter-spacing: .1em; color: var(--muted); }
-    .hero-sub { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
-    .hero-rule { flex: 0 0 auto; width: clamp(28px, 4vw, 56px); height: 1px; background: var(--control-line); transform-origin: left; animation: ruleIn 1.2s .4s var(--ease) both; }
-    .hero h2 { display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0; font-size: clamp(20px, 2.2vw, 34px); font-weight: 300; line-height: 1.3; letter-spacing: .08em; color: var(--ink); }
-    .hero h2 .em { font-size: 1em; letter-spacing: .04em; color: var(--ink); }
-    .hero h2 .de { font-size: max(14px, .68em); letter-spacing: .1em; color: var(--faint); }
+    .hero-ghost { position: absolute; right: -4vw; top: -2vh; z-index: 0; font-family: var(--moran-font-serif); font-size: min(56vh, 46vw); line-height: .82; font-weight: 400; color: var(--foreground); opacity: .04; pointer-events: none; user-select: none; animation: drift 18s ease-in-out infinite; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+    @media (min-width: 960px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); }
+    }
+    .hero-content { min-width: 0; animation: fadeUp .8s .05s both; }
+    .hero-tag { display: inline-block; margin-bottom: 14px; font-family: var(--moran-font-display); font-weight: 400; font-size: var(--moran-size-badge); line-height: 1.4; letter-spacing: .24em; color: var(--muted); text-transform: uppercase; }
+    .hero h1 { display: flex; flex-wrap: wrap; align-items: baseline; max-width: 7.4em; font-family: var(--moran-font-serif); font-weight: 400; font-size: var(--moran-size-hero-mobile); line-height: 1.3; letter-spacing: .04em; color: var(--foreground); }
+    @media (min-width: 768px) {
+      .hero h1 { font-size: 48px; line-height: 1.28; }
+    }
+    @media (min-width: 1200px) {
+      .hero h1 { font-size: var(--moran-size-hero); line-height: 1.24; }
+    }
+    .hero h1 .em, .hero h1 .de { font-size: 1em; letter-spacing: inherit; color: inherit; }
+    .hero-sub { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+    .hero-rule { flex: 0 0 auto; width: clamp(24px, 3.5vw, 48px); height: 1px; background: var(--border-control); transform-origin: left; animation: ruleIn 1s .3s var(--ease) both; }
+    .hero h2 { display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0; font-family: var(--moran-font-serif); font-weight: 400; font-size: var(--moran-size-item-mobile); line-height: 1.5; letter-spacing: .06em; color: var(--ink); }
+    @media (min-width: 768px) {
+      .hero h2 { font-size: var(--moran-size-item); }
+    }
+    .hero h2 .em, .hero h2 .de { font-size: 1em; letter-spacing: inherit; color: inherit; }
     .hero h1 span, .hero h2 span { display: inline-block; }
-    .hero-en { display: block; margin-top: 14px; font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(15px, 1.35vw, 20px); letter-spacing: .02em; color: var(--faint); }
-    .hero-copy { max-width: 32em; margin-top: 22px; color: var(--muted); font-size: 16px; line-height: 1.9; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 28px; }
-    .hero-works-link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px; font: 400 15px/1 var(--sans); letter-spacing: .16em; color: var(--muted); transition: color .3s ease, opacity .25s ease; }
-    .hero-works-link:hover { color: var(--ink); }
-    .hero-works-link:active { opacity: .7; }
+    .hero-en { display: block; margin-top: 12px; font-family: var(--moran-font-display); font-style: normal; font-weight: 400; font-size: var(--moran-size-note); line-height: 1.5; letter-spacing: .08em; color: var(--muted); }
+    @media (min-width: 768px) {
+      .hero-en { font-size: 16px; }
+    }
+    .hero-copy { max-width: 34em; margin-top: 18px; color: var(--muted); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-body); line-height: var(--moran-leading-body); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 26px; }
+    .hero-works-link { display: inline-flex; align-items: center; min-height: var(--moran-button-height-small); padding: 8px 4px; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-control); line-height: 1; letter-spacing: .08em; color: var(--foreground); transition: color var(--duration-control) ease; }
+    .hero-works-link:hover { color: var(--primary-hover); }
     .hero-media { margin: 0; min-width: 0; }
     .hero-media-frame { position: relative; width: 100%; overflow: hidden; background: var(--img-bg); aspect-ratio: 4 / 3; }
     .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }
-    .hero-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 20px; flex-wrap: wrap; margin-top: 12px; color: var(--faint); font: 400 12px/1.6 var(--sans); letter-spacing: .2em; }
+    .hero-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 20px; flex-wrap: wrap; margin-top: 12px; color: var(--muted); }
+    .hero-caption-en { font-family: var(--moran-font-display); font-weight: 400; font-size: var(--moran-size-badge); line-height: 1.6; letter-spacing: .16em; text-transform: uppercase; }
+    .hero-caption-zh { font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.6; letter-spacing: .06em; }
     .proof-band { padding-top: 8px; }
-    .hero-proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .hero-proof div { padding: 26px 30px 26px 0; }
-    .hero-proof div + div { padding-left: 30px; border-left: 1px solid var(--line); }
-    .hero-proof strong { display: block; font: 300 clamp(24px, 2.4vw, 32px)/1.1 var(--display); color: var(--ink); }
-    .hero-proof span { display: block; margin-top: 8px; font: 400 14px/1.5 var(--sans); letter-spacing: .12em; color: var(--faint); }
+    .hero-proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .hero-proof div { padding: 24px 28px 24px 0; }
+    .hero-proof div + div { padding-left: 28px; border-left: 1px solid var(--border); }
+    .hero-proof div:last-child { padding-right: 0; }
+    .hero-proof strong { display: block; font-family: var(--moran-font-serif); font-weight: 400; font-size: var(--moran-size-section-mobile); line-height: 1.3; color: var(--foreground); }
+    @media (min-width: 768px) {
+      .hero-proof strong { font-size: var(--moran-size-section); }
+    }
+    .hero-proof span { display: block; margin-top: 6px; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.6; letter-spacing: .06em; color: var(--muted); }
 
     /* ── 品牌理念 ────────────────────────────────── */
     .vertical { writing-mode: vertical-rl; text-orientation: upright; }
-    .philosophy-grid { display: grid; grid-template-columns: auto 1fr; gap: clamp(28px, 6vw, 90px); align-items: start; }
-    .philosophy-vertical { position: sticky; top: 140px; font-size: clamp(26px, 3vw, 44px); font-weight: 200; letter-spacing: .28em; }
-    .philosophy-quote { margin-top: 40px; max-width: 22em; font-family: var(--display); font-style: italic; font-weight: 300; font-size: clamp(22px, 2.5vw, 36px); line-height: 1.75; color: var(--ink); }
-    .values { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 80px; border-top: 1px solid var(--line); }
-    .value { padding: 36px 34px 44px 0; }
-    .value + .value { padding-left: 34px; border-left: 1px solid var(--line); }
-    .value b { display: block; font: 400 14px/1 var(--display); letter-spacing: .24em; color: var(--faint); }
-    .value h3 { margin: 20px 0 14px; font-size: 21px; font-weight: 400; letter-spacing: .12em; }
-    .value p { color: var(--muted); font-size: 16px; line-height: 1.95; }
+    .philosophy-grid { display: grid; grid-template-columns: auto 1fr; gap: clamp(28px, 6vw, 84px); align-items: start; }
+    .philosophy-vertical { position: sticky; top: 120px; font-family: var(--moran-font-serif); font-weight: 400; font-size: var(--moran-size-section); letter-spacing: .24em; color: var(--foreground); }
+    .philosophy-quote { margin: 28px 0 0; max-width: 34em; font-family: var(--moran-font-serif); font-style: normal; font-weight: 400; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.85; color: var(--ink); }
+    .values { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; border-top: 1px solid var(--border); }
+    .value { padding: 32px 32px 36px 0; }
+    .value + .value { padding-left: 32px; border-left: 1px solid var(--border); }
+    .value:last-child { padding-right: 0; }
+    .value b { display: block; font-family: var(--moran-font-display); font-weight: 400; font-size: var(--moran-size-note); line-height: 1; letter-spacing: .2em; color: var(--muted); }
+    .value h3 { margin: 16px 0 12px; font-family: var(--moran-font-serif); font-weight: 400; font-size: var(--moran-size-item-mobile); line-height: 1.6; letter-spacing: .06em; color: var(--foreground); }
+    @media (min-width: 768px) {
+      .value h3 { font-size: var(--moran-size-item); }
+    }
+    .value p { color: var(--muted); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-body); line-height: var(--moran-leading-body); }
 
     /* ── 核心服務（障子屏風） ────────────────────── */
-    .sumi { margin-top: clamp(90px, 12vw, 160px); padding: clamp(90px, 11vw, 160px) 0 clamp(80px, 10vw, 130px); background: var(--sumi); color: var(--sumi-ink); }
-    .sumi .eyebrow { color: var(--sumi-faint); }
-    .sumi .section-lead, .sumi .muted { color: var(--sumi-muted); }
-    .sumi-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 36px; flex-wrap: wrap; }
-    .sumi-head .section-lead { max-width: 26em; margin-top: 0; }
-    .panels { display: flex; height: clamp(420px, 62vh, 620px); margin-top: clamp(56px, 7vw, 90px); gap: 1px; background: var(--sumi-line); }
-    .panel { position: relative; flex: 1; overflow: hidden; background: #221f1a; transition: flex 1s var(--ease); }
+    .sumi { margin-top: clamp(72px, 9vw, 128px); padding: clamp(72px, 9vw, 120px) 0 clamp(72px, 8vw, 112px); background: var(--dark-bg); color: var(--dark-fg); }
+    html.dark .sumi { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sumi h2, .sumi h3 { color: var(--dark-fg); }
+    .sumi .eyebrow { color: var(--dark-muted); }
+    .sumi .section-lead, .sumi .muted { color: var(--dark-muted); }
+    .sumi-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap; }
+    .sumi-head .section-lead { max-width: 28em; margin-top: 0; }
+    .panels { display: flex; height: clamp(420px, 60vh, 580px); margin-top: clamp(40px, 5vw, 64px); gap: 1px; background: var(--dark-border); }
+    .panel { position: relative; flex: 1; overflow: hidden; background: var(--dark-surface); transition: flex .85s var(--ease); }
     .panel:is(:target, :first-child:where(:not(:has(~ .panel:target)))) { flex: 2.9; }
     .panels:hover .panel, .panels:focus-within .panel { flex: 1; }
     .panels .panel:hover, .panels .panel:focus-within { flex: 2.9; }
     .panel > .image-slot { position: absolute; inset: 0; }
-    .panel img { width: 100%; height: 100%; object-fit: cover; opacity: .55; transform: scale(1.12); transition: opacity 1s ease, transform 1.6s var(--ease); }
+    .panel img { width: 100%; height: 100%; object-fit: cover; opacity: .82; transform: scale(1.08); transition: opacity .85s ease, transform 1.2s var(--ease); }
     .panel:is(:target, :first-child:where(:not(:has(~ .panel:target)))) img { opacity: 1; transform: scale(1.02); }
-    .panels:hover .panel img, .panels:focus-within .panel img { opacity: .55; transform: scale(1.12); }
+    .panels:hover .panel img, .panels:focus-within .panel img { opacity: .82; transform: scale(1.08); }
     .panels .panel:hover img, .panels .panel:focus-within img { opacity: 1; transform: scale(1.02); }
-    .panel-scrim { position: absolute; inset: 0; background: radial-gradient(ellipse 140px 90px at 36px 40px, rgba(12, 11, 9, .64) 0%, rgba(12, 11, 9, .26) 52%, transparent 100%), linear-gradient(to top, rgba(12, 11, 9, .78) 0%, rgba(12, 11, 9, .68) 28%, rgba(12, 11, 9, .34) 44%, transparent 60%); }
-    .panel-body { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 34px 30px; }
-    .panel-no { font: 400 14px/1 var(--display); letter-spacing: .24em; color: #ffffff; }
-    .panel-vertical { font-size: clamp(20px, 2vw, 29px); font-weight: 300; letter-spacing: .24em; color: var(--sumi-ink); opacity: 1; transition: opacity .6s ease; }
+    .panel-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, color-mix(in srgb, var(--scrim-base) 84%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 76%, transparent) 36%, color-mix(in srgb, var(--scrim-base) 42%, transparent) 48%, transparent 60%);
+    }
+    .panel-body { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 30px; }
+    .panel-no { align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; height: 28px; min-width: 28px; padding: 0 8px; border-radius: var(--moran-radius); background: var(--moran-blue-deep); font-family: var(--moran-font-display); font-weight: 400; font-size: var(--moran-size-note); line-height: 1; letter-spacing: 0; text-align: center; color: var(--moran-cream); }
+    .panel-vertical { font-family: var(--moran-font-serif); font-weight: 400; font-size: var(--moran-size-section-mobile); letter-spacing: .22em; color: var(--dark-fg); opacity: 1; transition: opacity .5s ease; }
     .panel:is(:target, :first-child:where(:not(:has(~ .panel:target)))) .panel-vertical { opacity: 0; }
     .panels:hover .panel .panel-vertical, .panels:focus-within .panel .panel-vertical { opacity: 1; }
     .panels .panel:hover .panel-vertical, .panels .panel:focus-within .panel-vertical { opacity: 0; }
-    .panel-copy { position: absolute; inset: auto 30px 34px 30px; opacity: 0; transition: opacity .7s ease .12s; }
+    .panel-copy { position: absolute; inset: auto 30px 30px 30px; opacity: 0; transition: opacity .6s ease .1s; }
     .panel:is(:target, :first-child:where(:not(:has(~ .panel:target)))) .panel-copy { opacity: 1; }
     .panels:hover .panel .panel-copy, .panels:focus-within .panel .panel-copy { opacity: 0; }
     .panels .panel:hover .panel-copy, .panels .panel:focus-within .panel-copy { opacity: 1; }
-    .panel-copy h3 { font-size: clamp(22px, 2.2vw, 32px); font-weight: 300; letter-spacing: .12em; color: #ffffff; }
-    .panel-copy p { margin-top: 14px; max-width: 24em; font-size: 16px; line-height: 1.9; color: rgba(255, 255, 255, .92); }
-    .panel-copy .panel-cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 8px 0; border: 0; background: transparent; font: 400 14px/1 var(--sans); letter-spacing: .16em; color: #ffffff; }
-    .panel-vertical-wrap { position: absolute; inset: auto 30px 34px 30px; display: flex; justify-content: flex-start; }
+    .panel-copy h3 { font-family: var(--moran-font-serif); font-weight: 400; font-size: var(--moran-size-item-mobile); line-height: 1.5; letter-spacing: .08em; color: var(--dark-fg); }
+    @media (min-width: 768px) {
+      .panel-copy h3 { font-size: var(--moran-size-item); }
+    }
+    .panel-copy p { margin-top: 10px; max-width: 26em; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-body); line-height: var(--moran-leading-body); color: var(--dark-fg); }
+    .panel-copy .panel-cta { display: inline-flex; align-items: center; min-height: var(--moran-button-height-small); margin-top: 10px; padding: 8px 0; border: 0; background: transparent; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1; letter-spacing: .1em; color: var(--dark-fg); }
+    .panel-vertical-wrap { position: absolute; inset: auto 30px 30px 30px; display: flex; justify-content: flex-start; }
 
     /* ── 風格作品 ────────────────────────────────── */
-    .filters { display: flex; gap: 10px; margin-top: 40px; flex-wrap: wrap; }
-    .filter { min-height: 44px; padding: 10px 22px; border: 1px solid var(--control-line); background: transparent; color: var(--ink); font: 400 14px/1 var(--sans); letter-spacing: .14em; transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
-    .filter:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); border-color: var(--ink); }
-    .filter:active { background: color-mix(in srgb, var(--ink) 16%, transparent); }
-    .filter.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-    .portfolio-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; margin-top: 48px; }
-    .work { position: relative; overflow: hidden; background: var(--img-bg); transition: opacity .7s ease; }
+    .filters { display: flex; gap: 10px; margin-top: 32px; flex-wrap: wrap; }
+    .filter { min-height: var(--moran-button-height-small); padding: 0 20px; border: 1px solid var(--border-control); border-radius: var(--moran-radius); background: transparent; color: var(--foreground); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1; letter-spacing: .08em; transition: background-color var(--duration-control) ease, color var(--duration-control) ease, border-color var(--duration-control) ease; }
+    .filter:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); border-color: var(--primary); }
+    .filter.active { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    .filter.active:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; margin-top: 36px; }
+    .work { position: relative; overflow: hidden; background: var(--img-bg); transition: opacity .5s ease; }
     .work.dim { opacity: .24; }
     .work .image-slot, .work img { height: 100%; }
-    .work img { width: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+    .work img { width: 100%; object-fit: cover; transition: transform .8s var(--ease); }
     .work:hover img { transform: scale(1.06); }
-    .work-copy { position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 56px 22px 20px; background: linear-gradient(to top, rgba(12, 11, 9, .92) 0%, rgba(12, 11, 9, .84) 50%, rgba(12, 11, 9, .45) 75%, transparent 100%); color: #fff; }
-    .work-copy small { font: 400 12px/1.4 var(--sans); letter-spacing: .2em; color: #f5f1e8; }
-    .work-copy h3 { font-size: 16px; font-weight: 400; letter-spacing: .1em; color: #ffffff; }
-    .work:nth-child(1) { grid-column: span 7; height: clamp(340px, 40vw, 560px); }
-    .work:nth-child(2) { grid-column: span 5; height: clamp(340px, 40vw, 560px); }
-    .work:nth-child(3), .work:nth-child(4), .work:nth-child(5) { grid-column: span 4; height: clamp(300px, 30vw, 430px); }
-    .work:nth-child(6), .work:nth-child(7) { grid-column: span 6; height: clamp(320px, 34vw, 480px); }
+    .work-copy { position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 56px 20px 18px; background: linear-gradient(to top, color-mix(in srgb, var(--scrim-base) 94%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 86%, transparent) 52%, color-mix(in srgb, var(--scrim-base) 50%, transparent) 78%, transparent 100%); color: var(--dark-fg); }
+    .work-copy small { font-family: var(--moran-font-display); font-weight: 400; font-size: var(--moran-size-badge); line-height: 1.4; letter-spacing: .18em; color: var(--dark-muted); }
+    .work-copy h3 { font-family: var(--moran-font-serif); font-weight: 400; font-size: var(--moran-size-item-mobile); line-height: 1.5; letter-spacing: .06em; color: var(--dark-fg); }
+    @media (min-width: 768px) {
+      .work-copy h3 { font-size: var(--moran-size-item); }
+    }
+    .work:nth-child(1) { grid-column: span 7; height: clamp(340px, 40vw, 540px); }
+    .work:nth-child(2) { grid-column: span 5; height: clamp(340px, 40vw, 540px); }
+    .work:nth-child(3), .work:nth-child(4), .work:nth-child(5) { grid-column: span 4; height: clamp(300px, 30vw, 420px); }
+    .work:nth-child(6), .work:nth-child(7) { grid-column: span 6; height: clamp(320px, 34vw, 460px); }
 
     /* ── 流程 ───────────────────────────────────── */
-    .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 72px; background: var(--line); }
-    .step { padding: 42px 32px 54px; background: var(--paper); }
-    .step span { display: block; font: 300 48px/1 var(--display); color: var(--faint); }
-    .step h3 { margin: 20px 0 14px; font-size: 20px; font-weight: 400; letter-spacing: .1em; }
-    .step p { color: var(--muted); font-size: 16px; line-height: 1.95; }
+    .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 48px; background: var(--border); border: 1px solid var(--border); }
+    .step { padding: 36px 28px 44px; background: var(--background); }
+    .step span { display: block; font-family: var(--moran-font-display); font-variant-numeric: lining-nums; font-weight: 400; font-size: 40px; line-height: 1; color: var(--muted); }
+    .step h3 { margin: 18px 0 12px; font-family: var(--moran-font-serif); font-weight: 400; font-size: var(--moran-size-item-mobile); line-height: 1.6; letter-spacing: .06em; color: var(--foreground); }
+    @media (min-width: 768px) {
+      .step h3 { font-size: var(--moran-size-item); }
+    }
+    .step p { color: var(--muted); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-body); line-height: var(--moran-leading-body); }
 
     /* ── 服務須知與 FAQ ─────────────────────────── */
-    .faq-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(34px, 6vw, 100px); align-items: start; }
-    .faq-side { position: sticky; top: 120px; }
-    .faq-side .section-lead { font-size: 16px; }
-    .info-list { margin: 30px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-    .info-list li { padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 16px; line-height: 1.9; }
-    .info-list strong { font-weight: 400; color: var(--ink); }
+    .faq-grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(34px, 6vw, 88px); align-items: start; }
+    .faq-side { position: sticky; top: 112px; }
+    .faq-side .section-lead { font-size: var(--moran-size-body); }
+    .info-list { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+    .info-list li { padding: 16px 0; border-bottom: 1px solid var(--border); color: var(--muted); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-body); line-height: var(--moran-leading-body); }
+    .info-list strong { font-weight: 400; color: var(--foreground); }
     #faq a, .contact address a { text-decoration: underline; text-underline-offset: .25em; }
     .contact address { font-style: normal; overflow-wrap: anywhere; }
-    .faq-inquiry { min-height: 44px; margin-bottom: 16px; color: var(--ink); background: transparent; border: none; font-size: 16px; }
-    .faq-list { border-top: 1px solid var(--line); }
-    details { border-bottom: 1px solid var(--line); }
-    summary { display: flex; justify-content: space-between; align-items: center; gap: 22px; min-height: 48px; padding: 26px 2px; cursor: pointer; font-size: clamp(17px, 1.6vw, 21px); font-weight: 400; letter-spacing: .06em; list-style: none; }
+    .faq-inquiry { min-height: var(--moran-button-height-small); margin-bottom: 16px; padding: 8px 0; color: var(--foreground); background: transparent; border: none; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); letter-spacing: .06em; }
+    .faq-list { border-top: 1px solid var(--border); margin-top: 28px; }
+    details { border-bottom: 1px solid var(--border); }
+    summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: var(--moran-button-height); padding: 20px 0; cursor: pointer; font-family: var(--moran-font-serif); font-weight: 400; font-size: var(--moran-size-item-mobile); line-height: 1.6; letter-spacing: .04em; color: var(--foreground); list-style: none; }
+    @media (min-width: 768px) {
+      summary { font-size: var(--moran-size-item); }
+    }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: "＋"; flex: 0 0 auto; font: 400 16px/1 var(--sans); color: var(--faint); transition: transform .55s var(--ease); }
+    summary::after { content: "＋"; flex: 0 0 auto; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-body); line-height: 1; color: var(--muted); transition: transform .4s var(--ease); }
     details[open] summary::after { transform: rotate(135deg); }
-    details p { padding: 0 40px 28px 2px; color: var(--muted); font-size: 16px; line-height: 2; }
+    details p { padding: 0 36px 24px 0; color: var(--muted); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-body); line-height: var(--moran-leading-body); }
 
     /* ── Contact / Footer ───────────────────────── */
     .contact { text-align: center; }
-    .contact .section-title { font-size: clamp(36px, 8vw, 128px); line-height: 1.08; letter-spacing: .03em; margin-top: 32px; }
-    .contact .section-lead { margin-inline: auto; max-width: 30em; color: var(--sumi-muted); }
-    .contact-actions { display: flex; justify-content: center; gap: 16px; margin-top: 46px; flex-wrap: wrap; }
-    .contact .btn { background: var(--sumi-ink); color: var(--sumi); border-color: var(--sumi-ink); }
-    .contact .btn-line { background: transparent; color: var(--sumi-ink); border-color: rgba(233, 228, 218, .55); }
-    .contact .btn-line:hover { background: rgba(233, 228, 218, .12); border-color: var(--sumi-ink); }
-    footer { padding: 26px 0 46px; background: var(--sumi); color: var(--sumi-ink); }
-    .footer-original-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 26px; border-top: 1px solid var(--sumi-line); font: 400 14px/1.8 var(--sans); letter-spacing: .08em; color: var(--sumi-faint); }
+    .contact .section-title { margin-top: 16px; color: var(--dark-fg); }
+    .contact .section-lead { margin-inline: auto; max-width: 32em; color: var(--dark-muted); }
+    .contact-actions { display: flex; justify-content: center; gap: 14px; margin-top: 36px; flex-wrap: wrap; }
+    .contact .btn { background: var(--dark-fg); color: var(--moran-blue-deep); border-color: var(--dark-fg); }
+    .contact .btn:hover { background: var(--dark-muted); border-color: var(--dark-muted); }
+    .contact .btn-line { background: transparent; color: var(--dark-fg); border-color: var(--dark-control-border); }
+    .contact .btn-line:hover { background: color-mix(in srgb, var(--dark-fg) 12%, transparent); border-color: var(--dark-fg); color: var(--dark-fg); }
+    .contact-address { margin-top: 28px; font-size: var(--moran-size-note); line-height: 1.8; color: var(--dark-muted); }
+
+    footer { padding: 32px 0; background: var(--moran-blue-deep); color: var(--dark-muted); border-top: 1px solid var(--dark-border); }
+    @media (min-width: 768px) {
+      footer { padding: 40px 0; }
+    }
+    .footer-grid { display: grid; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--dark-border); }
+    @media (min-width: 640px) {
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .footer-grid { grid-template-columns: 1.5fr 0.7fr 0.8fr 0.9fr 1.5fr; gap: 32px; }
+    }
+    .footer-brand { display: flex; flex-direction: column; gap: 6px; }
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .footer-brand { grid-column: span 2; }
+    }
+    .footer-brand .brand-logo { height: 24px; color: var(--dark-fg); }
+    .footer-tagline { margin-top: 8px; max-width: 28ch; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.5; color: var(--dark-muted); }
+    .footer-social { list-style: none; margin: 4px 0 0 -14px; padding: 0; display: flex; flex-wrap: wrap; align-items: center; }
+    .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: var(--moran-button-height-small); height: var(--moran-button-height-small); color: var(--dark-muted); transition: color var(--duration-control) ease; }
+    .footer-social a:hover { color: var(--dark-fg); }
+    .footer-social svg { width: 16px; height: 16px; }
+    .footer-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .footer-col-title { font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.6; letter-spacing: .06em; color: var(--dark-fg); }
+    .footer-links, .footer-contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+    .footer-address { font-style: normal; }
+    .footer-link { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 2px 0; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.6; color: var(--dark-muted); transition: color var(--duration-control) ease; }
+    .footer-link:hover { color: var(--dark-fg); }
+    .footer-link--address { align-items: flex-start; }
+    .footer-link--address svg { margin-top: 4px; }
+    .footer-link--email { word-break: break-all; }
+    .footer-link--phone { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .footer-link svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--dark-muted); }
+    .footer-original-row { display: flex; justify-content: space-between; align-items: center; gap: 6px 24px; flex-wrap: wrap; padding-top: 16px; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.7; letter-spacing: .02em; color: var(--dark-muted); }
     .footer-credit { text-align: right; }
-    .footer-shop { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; padding-bottom: 26px; }
-    .footer-shop .eyebrow { color: var(--sumi-faint); }
-    .footer-shop-copy { margin: 10px 0 0; text-wrap: balance; font-size: 16px; letter-spacing: .06em; color: var(--sumi-muted); }
-    .footer-shop-link { display: inline-flex; align-items: center; min-height: 44px; font: 400 14px/1 var(--sans); letter-spacing: .14em; color: var(--sumi-ink); padding: 8px 0; }
-    .footer-admin-link { border-bottom: 1px solid transparent; color: var(--sumi-ink); transition: border-color .4s ease; }
+    .footer-admin-link { border-bottom: 1px solid transparent; color: var(--dark-fg); transition: border-color var(--duration-control) ease; }
     .footer-admin-link:hover { border-bottom-color: currentColor; }
 
     /* ── 彈窗 ───────────────────────────────────── */
-    .modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-start; justify-content: center; padding: 24px; overflow-y: auto; background: rgba(12, 11, 9, .66); backdrop-filter: blur(6px); }
+    .modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-start; justify-content: center; padding: 24px; overflow-y: auto; background: color-mix(in srgb, var(--scrim-base) 72%, transparent); backdrop-filter: blur(6px); }
     .modal.hidden { display: none; }
-    .modal-panel { width: min(680px, 100%); margin: 40px 0; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); animation: fadeUp .5s both; }
-    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 44px) 0; }
-    .modal-head h2 { margin-top: 14px; font-size: clamp(24px, 3vw, 36px); letter-spacing: .1em; }
-    .close-btn { width: 44px; height: 44px; flex: 0 0 auto; border: 1px solid transparent; background: transparent; color: var(--muted); font-size: 24px; line-height: 1; transition: color .25s ease, border-color .25s ease; }
-    .close-btn:hover { color: var(--ink); border-color: var(--line); }
-    .booking-form, .admin-login-form { display: grid; gap: 22px; padding: clamp(22px, 3vw, 32px) clamp(24px, 4vw, 44px) clamp(28px, 4vw, 44px); }
+    .modal-panel { width: min(680px, 100%); margin: 40px 0; background: var(--surface); color: var(--ink); border-radius: var(--moran-radius); box-shadow: var(--shadow); animation: fadeUp .35s both; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding: clamp(24px, 4vw, 40px) clamp(20px, 4vw, 40px) 0; }
+    .modal-head h2 { margin-top: 10px; font-family: var(--moran-font-serif); font-weight: 400; font-size: var(--moran-size-section-mobile); letter-spacing: .06em; color: var(--foreground); }
+    @media (min-width: 768px) {
+      .modal-head h2 { font-size: var(--moran-size-section); }
+    }
+    .close-btn { width: var(--moran-button-height-small); height: var(--moran-button-height-small); flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: var(--moran-radius); background: transparent; color: var(--muted); transition: color var(--duration-control) ease, border-color var(--duration-control) ease; }
+    .close-btn:hover { color: var(--foreground); border-color: var(--border-control); }
+    .close-btn svg { width: 20px; height: 20px; }
+    .booking-form, .admin-login-form { display: grid; gap: 20px; padding: clamp(20px, 3vw, 28px) clamp(20px, 4vw, 40px) clamp(24px, 4vw, 40px); }
     fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-    legend, label { display: block; font: 400 14px/1.6 var(--sans); letter-spacing: .1em; color: var(--muted); }
-    .required { color: var(--accent); font-weight: 500; }
-    .service-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+    legend, label { display: block; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.6; letter-spacing: .04em; color: var(--muted); }
+    .required { color: var(--error); font-weight: 400; }
+    .service-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
     .service-choice { position: relative; margin: 0; }
-    .service-choice input { position: absolute; opacity: 0; }
-    .service-choice span { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 16px; border: 1px solid var(--control-line); text-align: center; font-family: var(--serif); font-size: 15px; letter-spacing: .06em; color: var(--ink); transition: background-color .35s ease, border-color .35s ease; }
-    .service-choice input:checked + span { border-color: var(--ink); background: color-mix(in srgb, var(--ink) 10%, transparent); }
-    .service-choice input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    input, select, textarea { width: 100%; margin-top: 8px; padding: 12px 2px; border: 0; border-bottom: 1px solid var(--control-line); border-radius: 0; background: transparent; font-family: var(--serif); font-size: 16px; letter-spacing: .04em; color: var(--ink); }
-    input::placeholder, textarea::placeholder { color: var(--faint); opacity: 1; }
-    input:focus, select:focus, textarea:focus { outline: 0; border-bottom-color: var(--ink); }
-    textarea { resize: vertical; line-height: 1.9; }
-    .consent { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; font-family: var(--serif); font-size: 14px; line-height: 1.8; letter-spacing: .02em; color: var(--muted); }
-    .consent input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--ink); }
-    .form-note { color: var(--muted); font-size: 14px; line-height: 1.85; }
-    .form-status { min-height: 22px; color: var(--error); font-size: 14px; }
+    .service-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+    .service-choice span { display: flex; align-items: center; justify-content: center; min-height: var(--moran-button-height-small); padding: 10px 14px; border: 1px solid var(--border-control); border-radius: var(--moran-radius); text-align: center; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-control); letter-spacing: .04em; color: var(--ink); transition: background-color var(--duration-control) ease, border-color var(--duration-control) ease, color var(--duration-control) ease; }
+    .service-choice input:checked + span { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--foreground); }
+    .service-choice input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    input, select, textarea { width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--border-control); border-radius: var(--moran-radius); background: var(--surface); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-body); line-height: 1.5; color: var(--ink); transition: border-color var(--duration-control) ease; }
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+    input:focus, select:focus, textarea:focus { border-color: var(--foreground); }
+    textarea { resize: vertical; line-height: var(--moran-leading-body); }
+    .consent { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.7; color: var(--muted); }
+    .consent input { width: 20px; height: 20px; margin-top: 2px; padding: 0; accent-color: var(--primary); }
+    .form-note { color: var(--muted); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.8; }
+    .form-status { min-height: 22px; color: var(--error); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); }
     .honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
-    .success { padding: 52px 40px 40px; text-align: center; width: min(460px, 100%); }
-    .success-mark { font-size: 34px; font-weight: 200; color: var(--muted); }
-    .success h2 { margin-top: 22px; font-size: 26px; font-weight: 300; letter-spacing: .12em; }
-    .success p { margin-top: 20px; color: var(--muted); font-size: 16px; line-height: 1.95; }
-    .ref-code { margin-top: 24px; font: 400 14px/1.4 var(--sans); letter-spacing: .18em; }
-    .success-actions { margin-top: 32px; }
+    .success { padding: 48px 36px 36px; text-align: center; width: min(460px, 100%); }
+    .success-mark { font-family: var(--moran-font-sans); font-size: 32px; font-weight: 400; color: var(--foreground); }
+    .success h2 { margin-top: 18px; font-family: var(--moran-font-serif); font-size: var(--moran-size-section-mobile); font-weight: 400; letter-spacing: .06em; color: var(--foreground); }
+    .success p { margin-top: 16px; color: var(--muted); font-size: var(--moran-size-body); line-height: var(--moran-leading-body); }
+    .ref-code { margin-top: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 400; font-size: var(--moran-size-note); line-height: 1.5; letter-spacing: .12em; color: var(--foreground); }
+    .success-actions { margin-top: 28px; }
     .success-actions .btn { width: 100%; }
     .admin-login-panel { width: min(440px, 100%); }
     .admin-login-form .btn { width: 100%; }
-    .admin-help { color: var(--muted); font-size: 14px; line-height: 1.85; }
+    .admin-help { color: var(--muted); font-size: var(--moran-size-note); line-height: 1.8; }
 
     /* ── 管理模式 ────────────────────────────────── */
-    .admin-entry { position: fixed; right: 20px; bottom: 20px; z-index: 45; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid var(--control-line); background: color-mix(in srgb, var(--paper) 90%, transparent); color: var(--muted); backdrop-filter: blur(8px); transition: color .3s ease, border-color .3s ease; }
-    .admin-entry:hover { color: var(--ink); border-color: var(--ink); }
+    .admin-entry { position: fixed; right: 20px; bottom: 20px; z-index: 45; width: var(--moran-button-height-small); height: var(--moran-button-height-small); display: grid; place-items: center; padding: 0; border: 1px solid var(--border-control); border-radius: var(--moran-radius); background: color-mix(in srgb, var(--surface) 92%, transparent); color: var(--foreground); backdrop-filter: blur(8px); transition: color var(--duration-control) ease, border-color var(--duration-control) ease; }
+    .admin-entry:hover { border-color: var(--primary); }
     .admin-entry svg { width: 18px; height: 18px; }
-    .admin-toolbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 99; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 14px 24px; background: var(--sumi); color: var(--sumi-ink); font: 400 14px/1.6 var(--sans); letter-spacing: .1em; }
+    .admin-toolbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 99; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 24px; background: var(--moran-blue-deep); color: var(--dark-fg); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1.6; }
     .admin-toolbar.hidden { display: none; }
-    .admin-toolbar .btn { min-height: 44px; padding: 10px 20px; background: var(--sumi-ink); color: var(--sumi); border-color: var(--sumi-ink); }
-    .admin-toolbar .btn-outline { background: transparent; color: var(--sumi-ink); border-color: rgba(233, 228, 218, .55); }
-    .admin-status { flex: 1; min-width: 200px; margin: 0; color: var(--sumi-muted); }
-    .admin-editing [data-edit-key] { outline: 1px dashed color-mix(in srgb, var(--accent) 70%, transparent); outline-offset: 4px; cursor: text; }
-    .admin-editing .sumi [data-edit-key], .admin-editing footer [data-edit-key] { outline-color: rgba(233, 228, 218, .5); }
-    .admin-editing [data-edit-key]:focus { outline: 2px solid var(--accent); }
+    .admin-toolbar .btn { min-height: var(--moran-button-height-small); padding: 0 20px; background: var(--dark-fg); color: var(--moran-blue-deep); border-color: var(--dark-fg); }
+    .admin-toolbar .btn:hover { background: var(--dark-muted); border-color: var(--dark-muted); }
+    .admin-toolbar .btn-outline { background: transparent; color: var(--dark-fg); border-color: var(--dark-control-border); }
+    .admin-toolbar .btn-outline:hover { background: color-mix(in srgb, var(--dark-fg) 12%, transparent); border-color: var(--dark-fg); color: var(--dark-fg); }
+    .admin-status { flex: 1; min-width: 200px; margin: 0; color: var(--dark-muted); }
+    .admin-editing [data-edit-key] { outline: 1px dashed var(--focus-ring); outline-offset: 4px; cursor: text; }
+    .admin-editing .sumi [data-edit-key], .admin-editing footer [data-edit-key] { outline-color: var(--dark-control-border); }
+    .admin-editing [data-edit-key]:focus { outline: 2px solid var(--focus-ring); }
     .image-slot { position: relative; }
-    .image-edit-button { position: absolute; z-index: 4; top: 12px; right: 12px; display: none; min-height: 44px; padding: 10px 16px; border: 1px solid rgba(255, 255, 255, .65); background: rgba(20, 18, 15, .88); color: #fff; font: 400 14px/1 var(--sans); letter-spacing: .12em; }
+    .image-edit-button { position: absolute; z-index: 4; top: 12px; right: 12px; display: none; min-height: var(--moran-button-height-small); padding: 0 16px; border: 1px solid var(--dark-control-border); border-radius: var(--moran-radius); background: color-mix(in srgb, var(--moran-blue-deep) 90%, transparent); color: var(--dark-fg); font-family: var(--moran-font-sans); font-weight: 400; font-size: var(--moran-size-note); line-height: 1; letter-spacing: .08em; }
     .admin-editing .image-edit-button { display: inline-flex; align-items: center; }
     .admin-editing .panels { flex-direction: column; height: auto; }
     .admin-editing .panel, .admin-editing .panels .panel:hover { flex: none; height: 360px; }
@@ -449,75 +617,48 @@
 
     /* ── 響應式 ─────────────────────────────────── */
     @media (max-width: 1180px) {
-      .work:nth-child(n) { grid-column: span 6; height: clamp(300px, 42vw, 460px); }
-      .nav-links { display: none; }
-      .menu-btn { display: inline-flex; }
+      .work:nth-child(n) { grid-column: span 6; height: clamp(300px, 42vw, 440px); }
     }
     @media (max-width: 960px) {
-      :root { --pad: 22px; }
-      html { scroll-padding-top: 84px; }
-      .nav-links { display: none; }
-      .nav-actions .theme-btn { display: none; }
-      .mobile-menu .mobile-theme-btn { display: inline-flex; }
-      .menu-btn { display: inline-flex; }
+      html { scroll-padding-top: 80px; }
       .hero { padding: 24px 0 36px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
       .hero-tag { display: none; }
-      .hero h1 { font-size: clamp(28px, 6.4vw, 44px); line-height: 1.24; }
-      .hero-sub { margin-top: 10px; gap: 12px; }
-      .hero h2 { font-size: clamp(19px, 4.2vw, 28px); }
-      .hero-en { margin-top: 10px; font-size: 14px; }
-      .hero-copy { margin-top: 14px; font-size: 16px; line-height: 1.8; }
-      .hero-actions { margin-top: 18px; gap: 10px 14px; }
       .hero-media-frame { aspect-ratio: 16 / 10; }
       .philosophy-vertical { display: none; }
       .philosophy-grid, .faq-grid { grid-template-columns: 1fr; }
       .faq-side { position: static; }
       .values, .process { grid-template-columns: 1fr; }
-      .value, .value + .value { padding: 32px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+      .value, .value + .value { padding: 28px 0; border-left: 0; border-bottom: 1px solid var(--border); }
       .panels { flex-direction: column; height: auto; }
       /* :nth-child(n) 只用來提高權重，蓋過桌機版 hover／focus-within／:target 的 flex 展開；否則直向排列時卡片會塌成 0 高。 */
       .panels:nth-child(n) .panel:nth-child(n) { flex: none; height: 380px; }
       .panels:nth-child(n) .panel img { opacity: 1; transform: none; }
-      .panel-scrim { background: radial-gradient(ellipse 120px 80px at 34px 32px, rgba(12, 11, 9, .66) 0%, rgba(12, 11, 9, .28) 52%, transparent 100%), linear-gradient(to top, rgba(12, 11, 9, .78) 0%, rgba(12, 11, 9, .70) 36%, rgba(12, 11, 9, .50) 48%, transparent 60%); }
-      .panel-body { padding: 24px 24px; }
+      .panel-scrim {
+        background: linear-gradient(to top, color-mix(in srgb, var(--scrim-base) 84%, transparent) 0%, color-mix(in srgb, var(--scrim-base) 76%, transparent) 44%, color-mix(in srgb, var(--scrim-base) 38%, transparent) 55%, transparent 65%);
+      }
+      .panel-body { padding: 24px; }
       .panel-copy { inset: auto 24px 20px 24px; }
-      .panel-copy p { margin-top: 8px; line-height: 1.75; }
+      .panel-copy p { margin-top: 8px; }
       .panel-copy .panel-cta { margin-top: 6px; }
       .panels:nth-child(n) .panel .panel-copy { opacity: 1; }
       .panel-vertical-wrap { display: none; }
       .work:nth-child(n) { grid-column: span 12; height: clamp(280px, 62vw, 420px); }
-      .footer-original-row { flex-direction: column; text-align: center; }
-      .footer-credit { text-align: center; }
-      .footer-shop { flex-direction: column; align-items: center; text-align: center; }
       .field-row, .service-options { grid-template-columns: 1fr; }
       .modal { padding: 0; }
       .modal-panel { margin: 0; min-height: 100vh; }
-      .admin-toolbar { padding: 14px 18px; }
+      .admin-toolbar { padding: 14px 16px; }
     }
-    @media (max-width: 600px) {
-      .announcement { padding: 8px 14px; font-size: 14px; letter-spacing: .04em; line-height: 1.45; }
-      .nav { padding: 10px 0; }
-      .brand-en { display: none; }
-      .brand-name { font-size: 19px; letter-spacing: .28em; }
-      .nav-actions { gap: 8px; }
-      .nav-actions .btn-sm { padding: 10px 16px; }
-      .hero { padding: 14px 0 28px; }
-      .hero-grid { gap: 16px; }
-      .hero h1 { font-size: clamp(24px, 6.8vw, 30px); line-height: 1.2; }
-      .hero-sub { margin-top: 6px; gap: 10px; }
-      .hero-rule { width: 22px; }
-      .hero h2 { font-size: clamp(19px, 5vw, 22px); line-height: 1.25; }
-      .hero h2 .de { font-size: max(14px, .72em); letter-spacing: .04em; }
-      .hero-en { margin-top: 6px; font-size: 14px; }
-      .hero-copy { margin-top: 10px; font-size: 16px; line-height: 1.7; }
-      .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 14px; }
+    @media (max-width: 767px) {
+      .hero { padding: 20px 0 32px; }
+      .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 20px; }
       .hero-actions .btn { width: 100%; }
-      .hero-works-link { justify-content: center; width: 100%; min-height: 44px; padding: 6px 0; }
-      .hero-media-frame { width: 100%; aspect-ratio: 3 / 2; }
+      .hero-works-link { justify-content: center; width: 100%; }
+      .hero-media-frame { aspect-ratio: 3 / 2; }
       .hero-proof { grid-template-columns: 1fr; }
-      .hero-proof div, .hero-proof div + div { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+      .hero-proof div, .hero-proof div + div { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--border); }
       .hero-proof div:last-child { border-bottom: 0; }
+      .footer-original-row { flex-direction: column; align-items: flex-start; text-align: left; }
+      .footer-credit { text-align: left; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -532,30 +673,34 @@
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
-  <div class="announcement" data-edit-key="announcement">季節空間花藝、婚禮花藝與客製花禮開放預約諮詢</div>
-
-  <nav class="nav" id="siteNav" aria-label="主要導覽">
+  <header class="nav" id="siteNav">
+    <div class="announcement" data-tone="dark" data-edit-key="announcement">季節空間花藝、婚禮花藝與客製花禮開放預約諮詢</div>
     <div class="container nav-inner">
-      <a class="brand" href="#top" aria-label="默藍花藝首頁">
-        <span class="brand-name">默藍</span><span class="brand-en">Moran Floral Studio</span>
+      <a class="brand" href="#top" aria-label="默藍花藝設計 首頁">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 208 93" class="brand-logo-zh" fill="currentColor" aria-hidden="true" focusable="false"><use href="/assets/brand/moran-logo.svg#moran-logo-zh"></use></svg>
+          <svg viewBox="208 0 847 93" class="brand-logo-en" fill="currentColor" aria-hidden="true" focusable="false"><use href="/assets/brand/moran-logo.svg#moran-logo-en"></use></svg>
+        </span>
       </a>
-      <div class="nav-links">
-        <a class="underline" href="#philosophy">01 理念</a><a class="underline" href="#services">02 服務</a><a class="underline" href="#portfolio">03 作品</a><a class="underline" href="#process">04 流程</a><a class="underline" href="#faq">05 問答</a><a class="underline nav-shop" href="https://shop.moranfloral.tw/">默藍商城 ↗</a>
-      </div>
+      <nav class="nav-links" aria-label="主要導覽">
+        <a class="underline" href="#philosophy">理念</a><a class="underline" href="#services">服務</a><a class="underline" href="#portfolio">作品</a><a class="underline" href="#process">流程</a><a class="underline" href="#faq">問答</a><a class="underline nav-shop" href="https://shop.moranfloral.tw/">商城</a>
+      </nav>
       <div class="nav-actions">
-        <button class="theme-btn" type="button" data-theme-toggle aria-label="切換深色或淺色模式">深色模式</button>
-        <button class="btn btn-outline btn-sm" type="button" data-open-booking>預約</button>
+        <button class="theme-btn" type="button" data-theme-toggle aria-label="切換至深色模式">深色模式</button>
+        <button class="btn btn-sm" type="button" data-open-booking>預約</button>
         <button class="menu-btn" type="button" aria-controls="mobileMenu" aria-expanded="false" aria-label="開啟導覽選單">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path vector-effect="non-scaling-stroke" d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
-    <div id="mobileMenu" class="mobile-menu">
-      <a href="#philosophy">01 理念</a><a href="#services">02 服務</a><a href="#portfolio">03 作品</a><a href="#process">04 流程</a><a href="#faq">05 問答</a><a class="mobile-shop" href="https://shop.moranfloral.tw/">默藍商城 ↗<span>不凋花・永生花・乾燥花禮</span></a>
-      <button class="theme-btn mobile-theme-btn" type="button" data-theme-toggle aria-label="切換深色或淺色模式">深色模式</button>
-      <button class="btn" type="button" data-open-booking>預約諮詢</button>
-    </div>
-  </nav>
+    <nav id="mobileMenu" class="mobile-menu" aria-label="手機版主要導覽">
+      <div class="container mobile-menu-inner">
+        <a href="#philosophy">理念</a><a href="#services">服務</a><a href="#portfolio">作品</a><a href="#process">流程</a><a href="#faq">問答</a><a href="https://shop.moranfloral.tw/">商城</a>
+        <button class="theme-btn mobile-theme-btn" type="button" data-theme-toggle aria-label="切換至深色模式">深色模式</button>
+        <button class="btn" type="button" data-open-booking>預約諮詢</button>
+      </div>
+    </nav>
+  </header>
 
   <main id="main">
     <section id="top" class="hero">
@@ -576,10 +721,10 @@
         </div>
         <figure class="hero-media">
           <div class="hero-media-frame image-slot">
-            <img id="heroImage" data-image-key="heroImage" src="/assets/images/hero/hero-main-v2-1440.webp" srcset="/assets/images/hero/hero-main-v2-780.webp 780w, /assets/images/hero/hero-main-v2-1440.webp 1440w" sizes="(max-width: 960px) calc(100vw - 44px), min(760px, 48vw)" width="1440" height="785" alt="日式障子窗光影下，陶製花器中盛放的白粉永生玫瑰、棉花與尤加利葉花藝作品，旁置默藍花藝卡片" fetchpriority="high" decoding="async">
+            <img id="heroImage" data-image-key="heroImage" src="/assets/images/hero/hero-main-v2-1440.webp" srcset="/assets/images/hero/hero-main-v2-780.webp 780w, /assets/images/hero/hero-main-v2-1440.webp 1440w" sizes="(max-width: 960px) calc(100vw - 32px), min(760px, 48vw)" width="1440" height="785" alt="日式障子窗光影下，陶製花器中盛放的白粉永生玫瑰、棉花與尤加利葉花藝作品，旁置默藍花藝卡片" fetchpriority="high" decoding="async">
             <button class="image-edit-button" type="button" data-replace-image="heroImage">更換照片</button>
           </div>
-          <figcaption class="hero-caption"><span>MORAN FLORAL STYLE</span><span data-edit-key="heroCaption">光影、留白與自然線條</span></figcaption>
+          <figcaption class="hero-caption"><span class="hero-caption-en">MORAN FLORAL STYLE</span><span class="hero-caption-zh" data-edit-key="heroCaption">光影、留白與自然線條</span></figcaption>
         </figure>
       </div>
     </section>
@@ -600,7 +745,7 @@
         <div>
           <span class="eyebrow">Brand Philosophy</span>
           <h2 class="section-title" data-edit-key="philosophyTitle">尋常之物，亦有詩意</h2>
-          <blockquote class="philosophy-quote" style="margin:44px 0 0" data-edit-key="philosophyQuote">花藝不只在盛放時成立，也存在於枝葉的舒展、器皿與空間的留白。默藍以克制的色彩與自然線條，陪每一份委託找到適合自己的節奏。</blockquote>
+          <blockquote class="philosophy-quote" data-edit-key="philosophyQuote">花藝不只在盛放時成立，也存在於枝葉的舒展、器皿與空間的留白。默藍以克制的色彩與自然線條，陪每一份委託找到適合自己的節奏。</blockquote>
           <div class="values">
             <article class="value"><b>Ⅰ</b><h3 data-edit-key="valueTitle1">順應花材</h3><p data-edit-key="valueBody1">以季節可取得的花材為基礎，保留自然姿態；如遇缺花，先以相近色系與質感討論替代方案。</p></article>
             <article class="value"><b>Ⅱ</b><h3 data-edit-key="valueTitle2">回應空間</h3><p data-edit-key="valueBody2">從尺寸、光線、動線與觀看距離出發，避免只看單一作品而忽略實際場域。</p></article>
@@ -610,11 +755,12 @@
       </div>
     </section>
 
-    <section id="services" class="sumi">
+    <section id="services" class="sumi" data-tone="dark">
       <div class="container sumi-head">
         <div><span class="eyebrow">Core Services</span><h2 class="section-title" data-edit-key="servicesTitle">核心服務</h2></div>
         <p class="section-lead" data-edit-key="servicesLead">下列內容是諮詢方向，不是固定套裝。實際花材、尺寸、交付方式與報價，會依需求逐案確認。</p>
       </div>
+      <div class="container">
       <div class="panels">
         <article class="panel" id="service-space">
           <div class="image-slot"><img data-image-key="serviceSpace" src="/assets/images/service/service-space-v1.webp" width="800" height="600" loading="lazy" decoding="async" alt="金色圓框與花材構成的空間花藝"><button class="image-edit-button" type="button" data-replace-image="serviceSpace">更換照片</button></div>
@@ -668,6 +814,7 @@
             </div>
           </div>
         </article>
+      </div>
       </div>
     </section>
 
@@ -746,7 +893,7 @@
         <div>
           <span class="eyebrow">FAQ</span>
           <h2 class="section-title" data-edit-key="faqTitle">常見問題</h2>
-          <div class="faq-list" style="margin-top:44px">
+          <div class="faq-list">
             <details><summary data-edit-key="faqQuestion6">婚禮花藝包含哪些項目？</summary><p data-edit-key="faqAnswer6">從捧花、胸花到儀式與迎賓區佈置，都可以提出諮詢。實際製作範圍會依場地、主題與預算確認；請列出需要的項目、日期與地點，團隊會依檔期與執行條件回覆是否承接。</p><button type="button" class="faq-inquiry underline" data-service="婚禮花藝設計">諮詢婚禮花藝 →</button></details>
             <details><summary data-edit-key="faqQuestion7">空間花藝要怎麼估價？</summary><p data-edit-key="faqAnswer7">正式費用依花材、尺寸與執行範圍報價。諮詢時請提供空間用途、日期、地點與預算，也可以補充現場的尺寸、光線與動線，方便團隊評估。</p><button type="button" class="faq-inquiry underline" data-service="空間花藝陳列">諮詢空間花藝 →</button></details>
             <details><summary>台南或其他縣市都能到場佈置嗎？</summary><p>是否能到場需逐案確認。請在<a href="#contact">預約表單</a>填寫縣市、場地與日期，在備註補充可進場時段和佈置範圍，團隊會依檔期與現場條件回覆。</p></details>
@@ -761,7 +908,7 @@
       </div>
     </section>
 
-    <section id="contact" class="sumi contact">
+    <section id="contact" class="sumi contact" data-tone="dark">
       <div class="container">
         <span class="eyebrow">Start a Conversation</span>
         <h2 class="section-title" data-edit-key="contactTitle">從一段需求，開始一束花</h2>
@@ -770,8 +917,8 @@
           <button class="btn" type="button" data-open-booking>填寫預約表單</button>
           <a class="btn btn-line" href="https://line.me/R/ti/p/%40474xknil" target="_blank" rel="noopener noreferrer">加入 LINE 官方帳號</a>
         </div>
-        <address class="section-lead">
-          <a href="tel:+886912883483">0912-883-483</a> ・ <a href="mailto:moran.floralstudio@gmail.com">moran.floralstudio@gmail.com</a><br>
+        <address class="section-lead contact-address">
+          <a href="tel:+886912883483">0912883483</a> ・ <a href="mailto:moran.floralstudio@gmail.com">moran.floralstudio@gmail.com</a><br>
           商城聯絡地址：台南市東區德東街278號<br>
           如需到訪，請先透過 LINE 確認是否可安排。
         </address>
@@ -779,16 +926,103 @@
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-shop">
-      <div>
-        <span class="eyebrow">Online Shop</span>
-        <p class="footer-shop-copy">不凋花、永生花與乾燥花禮，手工製作，全台宅配。</p>
+  <footer data-tone="dark">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 208 93" class="brand-logo-zh" fill="currentColor" aria-hidden="true" focusable="false"><use href="/assets/brand/moran-logo.svg#moran-logo-zh"></use></svg>
+            <svg viewBox="208 0 847 93" class="brand-logo-en" fill="currentColor" aria-hidden="true" focusable="false"><use href="/assets/brand/moran-logo.svg#moran-logo-en"></use></svg>
+          </span>
+          <p class="footer-tagline">把花開的瞬間，留在日常裡。</p>
+          <ul class="footer-social" aria-label="社群連結">
+            <li>
+              <a href="https://www.instagram.com/moranfloralart/" target="_blank" rel="noopener noreferrer" aria-label="Instagram（另開新視窗）">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect vector-effect="non-scaling-stroke" x="3" y="3" width="18" height="18" rx="5"/><circle vector-effect="non-scaling-stroke" cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/moranfloral" target="_blank" rel="noopener noreferrer" aria-label="Facebook（另開新視窗）">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path vector-effect="non-scaling-stroke" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.threads.com/@moranfloralart" target="_blank" rel="noopener noreferrer" aria-label="Threads（另開新視窗）">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path vector-effect="non-scaling-stroke" d="M19 12a7 7 0 1 0-2.5 5.4"/><path vector-effect="non-scaling-stroke" d="M12.2 15.5c-1.9 0-3.2-1.1-3.2-2.6 0-1.7 1.4-2.8 3.6-2.8 1.5 0 2.7.5 3.3 1.4"/><path vector-effect="non-scaling-stroke" d="M10.5 9.1c.6-.7 1.5-1.1 2.6-1.1 1.8 0 3 1.2 3 3.2 0 2.8-1.4 4.3-3.9 4.3"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://line.me/R/ti/p/%40474xknil" target="_blank" rel="noopener noreferrer" aria-label="LINE 官方帳號（另開新視窗）">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path vector-effect="non-scaling-stroke" d="M21 11.2c0-4.1-4-7.4-9-7.4s-9 3.3-9 7.4c0 3.7 3.2 6.8 7.6 7.3.3.1.7.2.8.5.1.3.1.7 0 1l-.2.9c-.1.3-.3 1.2 1.1.7 1.4-.5 7.4-4.4 8.2-7.5.3-.9.5-1.9.5-2.9Z"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">探索</p>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="#philosophy">品牌理念</a></li>
+            <li><a class="footer-link" href="#services">核心服務</a></li>
+            <li><a class="footer-link" href="#portfolio">風格作品</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">諮詢</p>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="#process">預約流程</a></li>
+            <li><a class="footer-link" href="#faq">常見問題</a></li>
+            <li><a class="footer-link" href="#contact">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">商城</p>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="https://shop.moranfloral.tw/">商城</a></li>
+            <li><a class="footer-link" href="https://shop.moranfloral.tw/products">全部花禮</a></li>
+            <li><a class="footer-link" href="https://shop.moranfloral.tw/policies/shipping">付款與配送</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">聯絡我們</p>
+          <address class="footer-address">
+            <ul class="footer-contact-list">
+              <li>
+                <a class="footer-link" href="https://line.me/R/ti/p/%40474xknil" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path vector-effect="non-scaling-stroke" d="M21 11.2c0-4.1-4-7.4-9-7.4s-9 3.3-9 7.4c0 3.7 3.2 6.8 7.6 7.3.3.1.7.2.8.5.1.3.1.7 0 1l-.2.9c-.1.3-.3 1.2 1.1.7 1.4-.5 7.4-4.4 8.2-7.5.3-.9.5-1.9.5-2.9Z"/></svg>
+                  <span>LINE @474xknil</span>
+                </a>
+              </li>
+              <li>
+                <a class="footer-link footer-link--email" href="mailto:moran.floralstudio@gmail.com">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect vector-effect="non-scaling-stroke" width="20" height="16" x="2" y="4" rx="2"/><path vector-effect="non-scaling-stroke" d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <span>moran.floralstudio@gmail.com</span>
+                </a>
+              </li>
+              <li>
+                <a class="footer-link footer-link--phone" href="tel:0912883483">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path vector-effect="non-scaling-stroke" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span>0912883483</span>
+                </a>
+              </li>
+              <li>
+                <a class="footer-link footer-link--address" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8D%97%E5%B8%82%E6%9D%B1%E5%8D%80%E5%BE%B7%E6%9D%B1%E8%A1%97278%E8%99%9F" target="_blank" rel="noopener noreferrer" aria-label="台南市東區德東街278號（在 Google 地圖開啟，另開新視窗）">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path vector-effect="non-scaling-stroke" d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle vector-effect="non-scaling-stroke" cx="12" cy="10" r="3"/></svg>
+                  <span>台南市東區德東街278號</span>
+                </a>
+              </li>
+              <li>
+                <a class="footer-link" href="https://shop.moranfloral.tw/">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle vector-effect="non-scaling-stroke" cx="12" cy="12" r="10"/><path vector-effect="non-scaling-stroke" d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path vector-effect="non-scaling-stroke" d="M2 12h20"/></svg>
+                  <span>商城</span>
+                </a>
+              </li>
+            </ul>
+          </address>
+        </div>
       </div>
-      <a class="footer-shop-link underline" href="https://shop.moranfloral.tw/">前往默藍商城 ↗</a>
     </div>
     <div class="container footer-original-row">
-      <p data-edit-key="footerCopyright">© 2026 默藍花藝設計 Moran Floral Studio. All Rights Reserved.</p>
+      <p data-edit-key="footerCopyright">© 2026 默藍花藝設計 MORAN FLORAL STUDIO. All Rights Reserved.</p>
       <p class="footer-credit"><span data-edit-key="footerCreditPrefix">設計與規劃由</span><a id="footerAdminLink" class="footer-admin-link" href="#admin-login" aria-label="莫珩管理團隊：進入網站管理模式">莫珩</a><span data-edit-key="footerCreditSuffix">管理團隊 極致打造</span></p>
     </div>
   </footer>
@@ -797,7 +1031,7 @@
 
   <div data-nosnippet id="bookingModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" aria-describedby="bookingDescription">
     <div class="modal-panel" tabindex="-1">
-      <div class="modal-head"><div><span class="eyebrow">Booking Inquiry</span><h2 id="bookingTitle">預約花藝諮詢</h2></div><button id="closeBooking" class="close-btn" type="button" aria-label="關閉預約表單">×</button></div>
+      <div class="modal-head"><div><span class="eyebrow">Booking Inquiry</span><h2 id="bookingTitle">預約花藝諮詢</h2></div><button id="closeBooking" class="close-btn" type="button" aria-label="關閉預約表單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path vector-effect="non-scaling-stroke" d="M18 6 6 18M6 6l12 12"/></svg></button></div>
       <form id="bookingForm" class="booking-form">
         <p id="bookingDescription" class="form-note">送出後系統會等待伺服器確認；成功才會建立諮詢單號。標示 <span class="required">*</span> 為必填。</p>
         <fieldset><legend>服務項目 <span class="required">*</span></legend><div class="service-options">
@@ -827,7 +1061,7 @@
 
   <div data-nosnippet id="adminLoginModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle" aria-describedby="adminLoginHelp">
     <div class="modal-panel admin-login-panel" tabindex="-1">
-      <div class="modal-head"><div><span class="eyebrow">Website Editor</span><h2 id="adminLoginTitle">管理員登入</h2></div><button id="closeAdminLogin" class="close-btn" type="button" aria-label="關閉管理員登入">×</button></div>
+      <div class="modal-head"><div><span class="eyebrow">Website Editor</span><h2 id="adminLoginTitle">管理員登入</h2></div><button id="closeAdminLogin" class="close-btn" type="button" aria-label="關閉管理員登入"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path vector-effect="non-scaling-stroke" d="M18 6 6 18M6 6l12 12"/></svg></button></div>
       <form id="adminLoginForm" class="admin-login-form">
         <p id="adminLoginHelp" class="admin-help">登入後可直接修改文字與更換照片。帳號密碼只會送到本站管理端。</p>
         <div><label for="adminUsername">管理帳號</label><input id="adminUsername" name="username" type="text" autocomplete="username" required></div>
@@ -838,7 +1072,7 @@
     </div>
   </div>
 
-  <div id="adminToolbar" class="admin-toolbar hidden" role="region" aria-label="網站編輯工具列">
+  <div id="adminToolbar" class="admin-toolbar hidden" data-tone="dark" role="region" aria-label="網站編輯工具列">
     <p id="adminStatus" class="admin-status" role="status" aria-live="polite">編輯模式已開啟；點選文字修改，或按照片上的「更換照片」。</p>
     <button id="adminSave" class="btn" type="button">儲存變更</button>
     <button id="adminExit" class="btn btn-outline" type="button">結束編輯</button>
@@ -1004,7 +1238,10 @@
     function setTheme(dark) {
       document.documentElement.classList.toggle('dark', dark);
       localStorage.setItem('moran_theme_mode', dark ? 'dark' : 'light');
-      document.querySelectorAll('[data-theme-toggle]').forEach(button => { button.textContent = dark ? '淺色模式' : '深色模式'; });
+      document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+        button.textContent = dark ? '淺色模式' : '深色模式';
+        button.setAttribute('aria-label', dark ? '切換至淺色模式' : '切換至深色模式');
+      });
     }
 
     function showModal(modal, focusTarget = modal.querySelector('.modal-panel')) {
@@ -1058,7 +1295,7 @@
       button.type = 'button';
       button.setAttribute('aria-label', adminEditing ? '網站目前在編輯模式' : '進入網站編輯模式');
       button.title = '網站編輯模式';
-      button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>';
+      button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path vector-effect="non-scaling-stroke" d="M12 20h9"/><path vector-effect="non-scaling-stroke" d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>';
       button.addEventListener('click', openAdmin);
       document.body.append(button);
       return button;
