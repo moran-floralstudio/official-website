@@ -393,6 +393,7 @@
     .modal-head h2 { margin-top: 14px; font-size: clamp(24px, 3vw, 36px); letter-spacing: .1em; }
     .close-btn { width: 44px; height: 44px; flex: 0 0 auto; border: 1px solid transparent; background: transparent; color: var(--muted); font-size: 24px; line-height: 1; transition: color .25s ease, border-color .25s ease; }
     .close-btn:hover { color: var(--ink); border-color: var(--line); }
+    .booking-privacy { padding: 0 clamp(24px, 4vw, 44px) 24px; font: 400 14px/1.6 var(--sans); text-decoration: underline; }
     .booking-form, .admin-login-form { display: grid; gap: 22px; padding: clamp(22px, 3vw, 32px) clamp(24px, 4vw, 44px) clamp(28px, 4vw, 44px); }
     fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
     legend, label { display: block; font: 400 14px/1.6 var(--sans); letter-spacing: .1em; color: var(--muted); }
@@ -526,6 +527,8 @@
       .grain { display: none; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/analytics.css">
+  <script src="/assets/analytics.js" defer></script>
   <noscript><style>
     [data-open-booking], [data-service], .filters, .menu-btn, .theme-btn { display: none !important; }
   </style></noscript>
@@ -790,6 +793,7 @@
     <div class="container footer-original-row">
       <p data-edit-key="footerCopyright">© 2026 默藍花藝設計 Moran Floral Studio. All Rights Reserved.</p>
       <p class="footer-credit"><span data-edit-key="footerCreditPrefix">設計與規劃由</span><a id="footerAdminLink" class="footer-admin-link" href="#admin-login" aria-label="莫珩管理團隊：進入網站管理模式">莫珩</a><span data-edit-key="footerCreditSuffix">管理團隊 極致打造</span></p>
+      <p><a href="/privacy">隱私告知</a>　<button type="button" class="analytics-settings" data-analytics-settings hidden>分析設定</button></p>
     </div>
   </footer>
 
@@ -816,6 +820,7 @@
         <p id="formStatus" class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
         <button id="submitBooking" class="btn" type="submit">送出並等待確認</button>
       </form>
+      <p class="booking-privacy"><a href="/privacy" target="_blank" rel="noopener">查看隱私告知</a></p>
     </div>
   </div>
 
@@ -1246,6 +1251,7 @@
         hideModal(bookingModal, false);
         form.reset();
         showModal(successModal);
+        if (result.ok === true && result.refCode) window.moranAnalytics?.leadConfirmed();
       } catch (error) {
         formStatus.textContent = `${error.message} 請稍後再試，或使用頁面上的 LINE 連結聯絡。`;
         formStatus.focus();
@@ -1355,34 +1361,6 @@
     });
 
     window.addEventListener('beforeunload', event => { if (adminDirty) { event.preventDefault(); event.returnValue = ''; } });
-  </script>
-  <script>
-    (function () {
-      var host = location.hostname;
-      if (host !== 'www.moranfloral.tw' && host !== 'moranfloral.tw') return;
-      var payload = JSON.stringify({
-        site: 'www',
-        pathname: location.pathname || '/',
-        referer: document.referrer || null,
-      });
-      var endpoint = 'https://shop.moranfloral.tw/api/v1/telemetry/pageview';
-      try {
-        if (navigator.sendBeacon) {
-          var blob = new Blob([payload], { type: 'text/plain;charset=UTF-8' });
-          if (navigator.sendBeacon(endpoint, blob)) return;
-        }
-        fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-          body: payload,
-          keepalive: true,
-          mode: 'cors',
-          credentials: 'omit',
-        }).catch(function () {});
-      } catch (_err) {
-        // Ignore telemetry errors on static storefront
-      }
-    })();
   </script>
 </body>
 </html>

@@ -1,0 +1,7 @@
+.analytics-consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 95; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; max-width: 880px; margin: 0 auto; padding: 18px 22px; background: #14120f; color: #ede8de; border: 1px solid rgba(233, 228, 218, .3); font-size: 14px; line-height: 1.8; }
+.analytics-consent[hidden], [data-analytics-settings][hidden] { display: none; }
+.analytics-consent p { flex: 1 1 320px; margin: 0; }
+.analytics-consent a { margin-left: 8px; color: inherit; text-decoration: underline; }
+.analytics-consent-actions { display: flex; gap: 10px; }
+.analytics-consent button { min-width: 96px; min-height: 44px; border: 1px solid #ede8de; background: transparent; color: #ede8de; font: inherit; cursor: pointer; }
+.analytics-settings { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
