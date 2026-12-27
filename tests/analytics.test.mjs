@@ -25,7 +25,7 @@ const NOW = Date.parse('2026-12-28T04:00:00Z');
 const record = (choice, at = NOW) => JSON.stringify({ choice, at: typeof at === 'string' ? Date.parse(at) : at });
 const choiceOf = page => JSON.parse(page.store.get(KEY) ?? 'null')?.choice ?? null;
 
-async function load({ now = NOW, raw, removeThrows = false, id = ID, stored = null, host = 'www.moranfloral.tw', referrer = '', configFails = false, storageThrows = false, writeThrows = false, pathname = '/', cookies = {} } = {}) {
+async function load({ now = NOW, raw, removeThrows = false, id = ID, stored = null, host = 'www.moranfloral.tw', referrer = '', configFails = false, storageThrows = false, writeThrows = false, pathname = '/', cookies = {}, scoped = [] } = {}) {
   const head = new Element('head');
   const body = new Element('body');
   const settings = new Element('button');
@@ -41,7 +41,8 @@ async function load({ now = NOW, raw, removeThrows = false, id = ID, stored = nu
     constructor(...args) { super(...(args.length ? args : [clock.now])); }
     static now() { return clock.now; }
   }
-  const jar = new Map(Object.entries(cookies));
+  // cookie 以「名稱 網域」區分；host-only 的網域為空字串
+  const jar = new Map([...Object.entries(cookies).map(([name, value]) => [`${name} `, value]), ...scoped.map(([name, domain]) => [`${name} ${domain}`, '1'])]);
   const requests = [];
   const visits = [];
   const document = {
@@ -49,8 +50,12 @@ async function load({ now = NOW, raw, removeThrows = false, id = ID, stored = nu
     createElement: tag => new Element(tag),
     querySelectorAll: selector => (selector === '[data-analytics-settings]' ? [settings] : []),
     addEventListener: (type, fn) => { (listeners[type] ||= []).push(fn); },
-    get cookie() { return [...jar].map(([k, v]) => `${k}=${v}`).join('; '); },
-    set cookie(text) { if (/Max-Age=0/i.test(text)) jar.delete(text.split('=')[0]); }
+    get cookie() { return [...jar].map(([k, v]) => `${k.split(' ')[0]}=${v}`).join('; '); },
+    set cookie(text) {
+      if (!/Max-Age=0/i.test(text)) return;
+      const domain = text.match(/Domain=\.?([^;]+)/i)?.[1] ?? '';
+      jar.delete(`${text.split('=')[0]} ${domain}`);
+    }
   };
   const window = { addEventListener: (type, fn) => { (windowListeners[type] ||= []).push(fn); } };
   const storage = {
@@ -261,7 +266,7 @@ test('撤回後停止傳送並清除本站 GA cookie；重新同意不重送 pag
   page.lead();
   assert.equal(page.window[`ga-disable-${ID}`], true);
   assert.equal(page.events('line_click').length + page.events('generate_lead').length, 0);
-  assert.deepEqual([...page.jar.keys()], ['_ga_OTHER', 'keep']);
+  assert.deepEqual([...page.jar.keys()], ['_ga_OTHER ', 'keep ']);
   page.settings.click();
   page.choose('granted');
   page.lead();
@@ -389,6 +394,47 @@ test('隱私告知載明保存期限且不宣稱自動刪除', async () => {
   const privacy = await read('privacy.html');
   for (const text of ['2 年', '14 個月', '6 個月', '利用期間', '利用地區']) assert.ok(privacy.includes(text), text);
   assert.doesNotMatch(privacy.replaceAll('不會自動刪除', ''), /自動(刪除|清除|銷毀)/);
+});
+
+/*
+ * 依實測行為模擬 gtag.js（2026-12-28，G- 代號的 Google 代碼）：處理到 `js` 指令時代碼端就自行設定並送出
+ * page_view，只讀得到它之前的 `set`；之後程式的 `config` 參數被忽略。
+ */
+function replayGtag(commands, raw) {
+  const settings = {};
+  const hits = [];
+  const hit = name => hits.push({ name, location: settings.page_location ?? raw.location, referrer: settings.page_referrer ?? raw.referrer });
+  for (const [command, first] of commands) {
+    if (command === 'set') Object.assign(settings, first);
+    if (command === 'js' && settings.send_page_view !== false) hit('page_view');
+    if (command === 'event') hit(first);
+  }
+  return { settings, hits };
+}
+
+test('回歸：代碼端自動設定下，仍只有一筆乾淨的 page_view', async () => {
+  const raw = { location: 'https://www.moranfloral.tw/?phone=0912345678', referrer: 'https://mail.example.com/inbox?user=a' };
+  const page = await load({ stored: 'granted', referrer: raw.referrer });
+  const { settings, hits } = replayGtag(page.commands(), raw);
+  assert.deepEqual(hits, [{ name: 'page_view', location: 'https://www.moranfloral.tw/', referrer: 'https://www.moranfloral.tw/' }]);
+  assert.equal(settings.cookie_domain, 'www.moranfloral.tw');
+  assert.equal(settings.allow_google_signals, false);
+  assert.equal(settings.allow_ad_personalization_signals, false);
+});
+
+const ROOT = 'moranfloral.tw';
+const WWW = 'www.moranfloral.tw';
+
+test('撤回清除根網域與 www 的官網 _ga cookie，不動其他服務', async () => {
+  const page = await load({ stored: 'granted', scoped: [['_ga', ROOT], ['_ga_TEST12345', ROOT], ['_ga', WWW], ['_ga_TEST12345', WWW], ['_gid', ROOT], ['session', ROOT]] });
+  page.settings.click();
+  page.choose('denied');
+  assert.deepEqual([...page.jar.keys()], [`_gid ${ROOT}`, `session ${ROOT}`]);
+});
+
+test('根網域另有其他 GA 資源時保留共用的 _ga', async () => {
+  const page = await load({ stored: 'denied', scoped: [['_ga', ROOT], ['_ga_SHOP999', ROOT], ['_ga_TEST12345', ROOT], ['_ga', WWW]] });
+  assert.deepEqual([...page.jar.keys()], [`_ga ${ROOT}`, `_ga_SHOP999 ${ROOT}`]);
 });
 
 test('設定端點只回傳格式正確的 ID', async () => {

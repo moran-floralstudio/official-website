@@ -102,6 +102,8 @@ wrangler pages secret put BOOKING_WEBHOOK_URL --project-name <Cloudflare-Pages-�
 
 啟用前必須在 GA4 資料串流**關閉整個「加強型評估」**（外連點擊、表單互動等會自動蒐集，程式無法代為關閉），並確認「使用者提供的資料」蒐集與 Google 信號未開啟。停用方式：移除該環境變數並重新部署。
 
+Google 代碼端會在 `gtag('js')` 時自行設定並送出 `page_view`，之後的 `config` 參數不會套用，因此限制一律先用 `gtag('set')`。改動 GA 程式後，啟用前請用真實 gtag.js 跑 `tests/ga-network.test.mjs`（用法見檔頭；一般 `node --test` 會略過）。
+
 ## 本機檢查
 
 含管理編輯功能的本機頁面：
