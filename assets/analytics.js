@@ -131,16 +131,21 @@
       loaded = true;
       window.dataLayer = window.dataLayer || [];
       gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-      gtag('js', new Date());
-      // 固定網址與來源，之後所有事件（含自動事件）都沿用。
-      gtag('set', { page_location: location.origin + '/' + (location.pathname === '/privacy' ? 'privacy' : ''), page_referrer: safeReferrer() });
-      gtag('config', id, {
+      // Google 代碼端在處理 `js` 指令時就會自行設定並送出 page_view，之後的 config 參數不會套用，
+      // 所以所有限制必須先用 set 寫好，順序不可調換。
+      var settings = {
         send_page_view: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
         cookie_domain: location.hostname,
-        cookie_flags: 'SameSite=Lax;Secure'
-      });
+        cookie_flags: 'SameSite=Lax;Secure',
+        // 固定網址與來源，之後所有事件（含自動事件）都沿用。
+        page_location: location.origin + '/' + (location.pathname === '/privacy' ? 'privacy' : ''),
+        page_referrer: safeReferrer()
+      };
+      gtag('set', settings);
+      gtag('js', new Date());
+      gtag('config', id, settings);
       var script = document.createElement('script');
       script.async = true;
       script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
@@ -155,13 +160,17 @@
   function stop() {
     if (!id) return;
     var own = ['_ga', '_ga_' + id.slice(2)];
-    document.cookie.split(';').forEach(function (item) {
-      var name = item.split('=')[0].trim();
+    var names = document.cookie.split(';').map(function (item) { return item.split('=')[0].trim(); });
+    var root = location.hostname.replace(/^www\./, '');
+    // 根網域的 _ga 由同網域各站共用；看得到別的 GA 資源時就保留它。
+    var sharedRoot = names.some(function (name) { return name.indexOf('_ga_') === 0 && name !== own[1]; });
+    names.forEach(function (name) {
       if (own.indexOf(name) === -1) return;
       var expired = name + '=; Max-Age=0; Path=/';
       document.cookie = expired;
-      document.cookie = expired + '; Domain=' + location.hostname;
       document.cookie = expired + '; Domain=.' + location.hostname;
+      if (name === own[0] && sharedRoot) return;
+      document.cookie = expired + '; Domain=.' + root;
     });
   }
 
